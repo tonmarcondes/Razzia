@@ -11,7 +11,8 @@
     "tokenMissing": "Token de sessão ausente",
     "unauthorized": "Você não tem autorização",
     "usernameTooLong": "O nome de usuário não pode ter mais de 24 caracteres",
-    "usernameTooShort": "O nome de usuário não pode estar vazio"
+    "usernameTooShort": "O nome de usuário não pode estar vazio",
+    "usernameTaken": "Este apelido já está sendo usado nesta partida"
   },
   "game": {
     "alreadyStarted": "A partida já começou",
@@ -39,7 +40,6 @@
   },
   "quizz": {
     "answerEmpty": "Uma resposta não pode estar vazia",
-    "cooldownTooLong": "O tempo de exibição da pergunta não pode ultrapassar 15 segundos",
     "cooldownTooShort": "O tempo de exibição da pergunta deve ser de pelo menos 3 segundos",
     "failedToDelete": "Não foi possível excluir o quiz",
     "failedToSave": "O quiz está incompleto. Verifique se todas as perguntas têm um título e pelo menos uma resposta correta",
@@ -58,7 +58,11 @@
     "estimationSolutionOutOfRange": "A resposta correta deve estar entre o mínimo e o máximo",
     "estimationStepInvalid": "O incremento deve ser maior que 0",
     "estimationMarginNegative": "A margem não pode ser negativa",
-    "estimationInvalidOptions": "As configurações de estimativa estão ausentes ou são inválidas"
+    "estimationInvalidOptions": "As configurações de estimativa estão ausentes ou são inválidas",
+    "tooLarge": "O quiz excede o limite de tamanho permitido",
+    "invalidField": "Valor inválido para \"{{field}}\"",
+    "invalidOptions": "As configurações desta questão são inválidas. Altere o modo de resposta para redefini-las",
+    "invalidQuestion": "Esta questão contém um valor inválido"
   },
   "result": {
     "notFound": "Resultado não encontrado"
