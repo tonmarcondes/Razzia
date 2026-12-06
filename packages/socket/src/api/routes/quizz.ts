@@ -3,7 +3,11 @@ import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { quizzValidator } from "@razzia/common/validators/quizz"
 import { apiFactory } from "@razzia/socket/api/factory"
-import { requireManager } from "@razzia/socket/api/middleware"
+import {
+  limitBody,
+  QUIZZ_BODY_LIMIT,
+  requireManager,
+} from "@razzia/socket/api/middleware"
 import { i18nHook } from "@razzia/socket/api/validation"
 import { authMode } from "@razzia/socket/env"
 import {
@@ -18,6 +22,7 @@ import { localResources } from "@razzia/socket/services/local-resources"
 const routes = apiFactory
   .createApp()
   .use(requireManager)
+  .use(limitBody(QUIZZ_BODY_LIMIT, "errors:quizz.tooLarge"))
   .get("/", (c) =>
     c.json({
       quizz:

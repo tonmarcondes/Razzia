@@ -229,9 +229,15 @@ class Game {
     )
   }
 
+  isUsernameTaken(username: string): boolean {
+    return this.playerManager.isUsernameTaken(username)
+  }
+
   dispose() {
     this.avatarDrafts.clear()
-    this.round.stop()
+    this.round.dispose()
+    this.playerManager.broadcastCount.cancel()
+    this.cooldown.abort()
     this.cancelManagerGrace()
   }
 

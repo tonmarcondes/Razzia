@@ -1,7 +1,6 @@
 import { getConnInfo } from "@hono/node-server/conninfo"
 import { zValidator } from "@hono/zod-validator"
 import { Hono, type Context } from "hono"
-import { bodyLimit } from "hono/body-limit"
 import { JwtTokenExpired } from "hono/utils/jwt/types"
 import { StatusCodes } from "http-status-codes"
 import type { SessionResponse } from "@razzia/common/types/auth"
@@ -15,7 +14,7 @@ import {
   managerLoginValidator,
   sessionRequestValidator,
 } from "@razzia/common/validators/auth"
-import { readClaims } from "@razzia/socket/api/middleware"
+import { limitBody, readClaims } from "@razzia/socket/api/middleware"
 import { i18nHook } from "@razzia/socket/api/validation"
 import { authMode, managerPassword } from "@razzia/socket/env"
 import { getAccounts } from "@razzia/socket/services/accounts"
@@ -65,7 +64,7 @@ const routes = new Hono()
     c.header("Cache-Control", "no-store")
     await next()
   })
-  .use(bodyLimit({ maxSize: 8192 }))
+  .use(limitBody(8192))
   .get("/config", (c) => c.json({ mode: authMode, passwordPolicy }))
   .get("/me", async (c) => {
     const claims = await readClaims(c)

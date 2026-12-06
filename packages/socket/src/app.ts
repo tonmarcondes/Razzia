@@ -136,7 +136,12 @@ export const createSocketServer = (server: ServerType): Server => {
 
     socket.use((packet, next) => {
       if (packet[0].startsWith("manager:") && socket.data.role !== "manager") {
-        socket.emit(EVENTS.GAME.ERROR_MESSAGE, "errors:auth.unauthorized")
+        socket.emit(
+          packet[0] === EVENTS.MANAGER.RECONNECT
+            ? EVENTS.GAME.RESET
+            : EVENTS.GAME.ERROR_MESSAGE,
+          "errors:auth.unauthorized",
+        )
 
         return
       }
