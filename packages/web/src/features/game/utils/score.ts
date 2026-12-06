@@ -1,6 +1,6 @@
 export const calculatePercentages = (
   objectResponses: Record<string, number>,
-): Record<string, string> => {
+): Partial<Record<string, string>> => {
   const keys = Object.keys(objectResponses)
   const values = Object.values(objectResponses)
 
@@ -16,7 +16,10 @@ export const calculatePercentages = (
   const result: Record<string, string> = {}
 
   keys.forEach((key) => {
-    result[key] = `${((objectResponses[key] / totalSum) * 100).toFixed()}%`
+    result[key] =
+      totalSum === 0
+        ? "0%"
+        : `${((objectResponses[key] / totalSum) * 100).toFixed()}%`
   })
 
   return result

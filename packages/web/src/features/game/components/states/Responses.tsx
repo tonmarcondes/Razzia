@@ -71,20 +71,28 @@ const Responses = ({ data }: Props) => {
         </h2>
 
         <div
-          className={`mt-8 grid h-40 w-full max-w-3xl gap-4 px-2`}
+          className={`mt-10 mb-8 grid h-40 w-full max-w-3xl gap-4 px-2`}
           style={{ gridTemplateColumns: `repeat(${answers.length}, 1fr)` }}
         >
           {answers.map((_, key) => (
             <div
               key={key}
               className={clsx(
-                "flex flex-col justify-end self-end overflow-hidden rounded-md",
+                "relative min-h-0 self-end rounded-md",
                 ANSWERS_COLORS[key],
               )}
-              style={{ height: percentages[key] }}
+              role="img"
+              aria-label={`${ANSWERS_LABELS[key]}: ${responses[key] || 0}`}
+              style={{ height: percentages[key] ?? "0%" }}
             >
-              <span className="w-full bg-black/10 text-center text-lg font-bold text-white drop-shadow-md">
+              <span className="absolute bottom-full mb-1 w-full rounded-md bg-black/60 text-center text-xl font-bold text-white tabular-nums drop-shadow-md">
                 {responses[key] || 0}
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute top-full mt-1 w-full text-center font-bold text-white drop-shadow-md"
+              >
+                {ANSWERS_LABELS[key]}
               </span>
             </div>
           ))}
@@ -103,7 +111,12 @@ const Responses = ({ data }: Props) => {
               label={ANSWERS_LABELS[key]}
               correct={solutions ? solutions.includes(key) : undefined}
             >
-              {answer}
+              <span className="flex items-center justify-between gap-2">
+                <span>{answer}</span>
+                <span className="shrink-0 rounded-md bg-black/30 px-2 font-bold tabular-nums">
+                  {responses[key] || 0}
+                </span>
+              </span>
             </AnswerButton>
           ))}
         </div>
