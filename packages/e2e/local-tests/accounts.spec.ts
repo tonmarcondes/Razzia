@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test"
+import fs from "node:fs"
 import { t } from "@razzia/e2e/utils/i18n"
 import { joinGame, answer } from "@razzia/e2e/utils/player"
 
@@ -217,6 +218,35 @@ test("administers teachers, isolates two simultaneous classes and revokes a live
     await hostA
       .getByRole("button", { name: tr("manager:tabs.quizz"), exact: true })
       .click()
+    await hostA
+      .getByLabel(tr("manager:spreadsheet.import"), { exact: true })
+      .setInputFiles({
+        name: "Teacher spreadsheet import.xlsx",
+        mimeType:
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        buffer: fs.readFileSync(
+          new URL("../fixtures/spreadsheets/unnumbered.xlsx", import.meta.url),
+        ),
+      })
+    const spreadsheetReview = hostA.getByRole("region", {
+      name: tr("manager:spreadsheet.review"),
+    })
+    await expect(spreadsheetReview.getByRole("status")).toHaveText(
+      tr("manager:spreadsheet.ready"),
+    )
+    const confirmImport = spreadsheetReview.getByRole("button", {
+      name: tr("manager:spreadsheet.confirm"),
+    })
+    await expect(confirmImport).toBeEnabled()
+    await expect(confirmImport).toBeInViewport()
+    await hostA.screenshot({
+      path: "test-results/teacher-spreadsheet-review.png",
+    })
+    await confirmImport.click()
+    await expect(hostA.getByText(tr("quizz:quizzSaved"))).toBeVisible()
+    await expect(
+      hostA.getByText("Teacher spreadsheet import", { exact: true }),
+    ).toBeVisible()
     const owned = hostA.getByText("Class A", { exact: true }).locator("..")
     await owned
       .getByRole("combobox", {

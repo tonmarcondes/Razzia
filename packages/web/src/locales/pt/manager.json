@@ -116,10 +116,17 @@
       "defaults": "O nome do arquivo será o título do quiz. Tempo de leitura: 5 segundos; pontuação padrão; várias respostas corretas exigem seleção exata. A planilha não contém mídias nem regras originais do jogo.",
       "adapted": "Formato em português: respostas A–D, tema e justificativa preservados; tempo de resposta definido em 30 segundos.",
       "worksheets": "Apenas a aba de questões foi importada; as demais abas de apoio não fazem parte do quiz.",
-      "lengths": "Texto preservado integralmente no Razzia, mas excede os limites do modelo oficial do Kahoot e impede a exportação nesse modelo."
+      "lengths": "Texto preservado integralmente no Razzia, mas excede os limites do modelo oficial do Kahoot e impede a exportação nesse modelo.",
+      "fileSize": "A planilha excede o limite de 1 MiB por arquivo.",
+      "fileFormat": "Não foi encontrada uma única aba de questões em um dos modelos aceitos. Use um modelo de questões, e não um relatório de partida.",
+      "fileRead": "Não foi possível ler este arquivo como uma planilha XLSX válida. Verifique se ele não está danificado ou protegido por senha."
     },
     "summary": "{{subject}} — {{count}} questões",
-    "general": "Geral"
+    "general": "Geral",
+    "blocked": "Conversão bloqueada. Problemas para corrigir: {{count}}.",
+    "ready": "Confira os avisos antes de confirmar a conversão.",
+    "blockers": "Problemas que impedem a conversão",
+    "warnings": "Avisos"
   },
   "accounts": {
     "login": "Login",

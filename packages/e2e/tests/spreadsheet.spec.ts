@@ -59,7 +59,7 @@ test("blocks unsupported export without a download", async ({ page }) => {
   ).toBeVisible()
   await expect(
     review.getByRole("button", { name: t("manager:spreadsheet.confirm") }),
-  ).toHaveCount(0)
+  ).toBeDisabled()
 })
 
 for (const width of [390, 1280]) {
@@ -136,4 +136,207 @@ test("imports an unnumbered A–G question template after compatibility review",
       time: 30,
     },
   ])
+})
+
+for (const viewport of [
+  { width: 390, height: 640 },
+  { width: 720, height: 390 },
+  { width: 1280, height: 720 },
+]) {
+  test(`keeps spreadsheet errors and actions accessible at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    const subject = `Review ${"W".repeat(160)} ${Date.now()}`
+    seedQuizz(subject, {
+      questions: Array.from({ length: 100 }, () => ({
+        type: "single",
+        question: "Q".repeat(121),
+        answers: ["Yes", "No"],
+        solutions: [0],
+        cooldown: 3,
+        time: 15,
+      })),
+    })
+    await openQuizzTab(page)
+    await page.addStyleTag({ content: "html { font-size: 20px; }" })
+    await quizzRow(page, subject)
+      .getByTitle(t("manager:spreadsheet.export"))
+      .click()
+    const review = page.getByRole("region", {
+      name: t("manager:spreadsheet.review"),
+    })
+    await expect(review.getByRole("alert")).toContainText(
+      t("manager:spreadsheet.blocked", { count: 200 }),
+    )
+    const confirm = review.getByRole("button", {
+      name: t("manager:spreadsheet.confirm"),
+    })
+    const cancel = review.getByRole("button", {
+      name: t("common:cancel"),
+      exact: true,
+    })
+    await expect(confirm).toBeDisabled()
+    await expect(confirm).toBeInViewport()
+    await expect(cancel).toBeInViewport()
+    await expect
+      .poll(() =>
+        review.evaluate((node) => node.scrollWidth <= node.clientWidth),
+      )
+      .toBe(true)
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      )
+      .toBe(true)
+    await review
+      .getByText(t("manager:spreadsheet.issues.time"), { exact: false })
+      .last()
+      .scrollIntoViewIfNeeded()
+    await expect(
+      review
+        .getByText(t("manager:spreadsheet.issues.time"), { exact: false })
+        .last(),
+    ).toBeInViewport()
+    await expect(confirm).toBeInViewport()
+    await expect(cancel).toBeInViewport()
+    await page.screenshot({
+      path: `test-results/spreadsheet-review-${viewport.width}.png`,
+      fullPage: true,
+    })
+    await cancel.click()
+    await expect(review).toHaveCount(0)
+  })
+}
+
+test("explains blocked spreadsheet imports and allows a corrected file to be selected", async ({
+  page,
+}) => {
+  const subject = `Corrected import ${Date.now()}`
+  await openQuizzTab(page)
+  const input = page.getByLabel(t("manager:spreadsheet.import"), {
+    exact: true,
+  })
+  await input.setInputFiles({
+    name: `${subject}.xlsx`,
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    buffer: fs.readFileSync(
+      new URL("../fixtures/spreadsheets/invalid-time.xlsx", import.meta.url),
+    ),
+  })
+  const review = page.getByRole("region", {
+    name: t("manager:spreadsheet.review"),
+  })
+  await expect(review.getByRole("alert")).toHaveText(
+    t("manager:spreadsheet.blocked", { count: 1 }),
+  )
+  await expect(
+    review.getByText(t("manager:spreadsheet.issues.time"), { exact: false }),
+  ).toBeVisible()
+  await expect(
+    review.getByRole("button", { name: t("manager:spreadsheet.confirm") }),
+  ).toBeDisabled()
+  expect(readQuizz(subject)).toBeUndefined()
+  await review
+    .getByRole("button", { name: t("common:cancel"), exact: true })
+    .click()
+  await input.setInputFiles({
+    name: `${subject}.xlsx`,
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    buffer: fs.readFileSync(
+      new URL("../fixtures/spreadsheets/unnumbered.xlsx", import.meta.url),
+    ),
+  })
+  await expect(review.getByRole("status")).toHaveText(
+    t("manager:spreadsheet.ready"),
+  )
+  await review
+    .getByRole("button", { name: t("manager:spreadsheet.confirm") })
+    .click()
+  await expect(page.getByText(t("quizz:quizzSaved"))).toBeVisible()
+  expect(readQuizz(subject)?.questions).toHaveLength(2)
+})
+
+for (const invalid of [
+  { key: "fileSize", buffer: Buffer.alloc(1024 * 1024 + 1) },
+  { key: "fileRead", buffer: Buffer.from("not an XLSX file") },
+]) {
+  test(`explains ${invalid.key} import failures in the review dialog`, async ({
+    page,
+  }) => {
+    await openQuizzTab(page)
+    await page
+      .getByLabel(t("manager:spreadsheet.import"), { exact: true })
+      .setInputFiles({
+        name: "Invalid.xlsx",
+        mimeType:
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        buffer: invalid.buffer,
+      })
+    const review = page.getByRole("region", {
+      name: t("manager:spreadsheet.review"),
+    })
+    await expect(
+      page.getByRole("dialog", { name: t("manager:spreadsheet.review") }),
+    ).toBeVisible()
+    await expect(
+      review.getByText(t(`manager:spreadsheet.issues.${invalid.key}`), {
+        exact: false,
+      }),
+    ).toBeVisible()
+    await expect(
+      review.getByRole("button", { name: t("manager:spreadsheet.confirm") }),
+    ).toBeDisabled()
+    await review
+      .getByRole("button", { name: t("common:cancel"), exact: true })
+      .click()
+    await expect(review).toHaveCount(0)
+  })
+}
+
+test("shows the server rejection reason when saving a spreadsheet import fails", async ({
+  page,
+}) => {
+  const subject = `Rejected import ${Date.now()}`
+  await openQuizzTab(page)
+  await page.route("**/api/quizz", async (route) => {
+    if (route.request().method() === "POST") {
+      await route.fulfill({
+        status: 413,
+        json: { error: "errors:quizz.tooLarge" },
+      })
+    } else {
+      await route.continue()
+    }
+  })
+  await page
+    .getByLabel(t("manager:spreadsheet.import"), { exact: true })
+    .setInputFiles({
+      name: `${subject}.xlsx`,
+      mimeType:
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      buffer: fs.readFileSync(
+        new URL("../fixtures/spreadsheets/unnumbered.xlsx", import.meta.url),
+      ),
+    })
+  const review = page.getByRole("region", {
+    name: t("manager:spreadsheet.review"),
+  })
+  await review
+    .getByRole("button", { name: t("manager:spreadsheet.confirm") })
+    .click()
+  await expect(review.getByRole("alert")).toHaveText(
+    t("manager:spreadsheet.blocked", { count: 1 }),
+  )
+  await expect(
+    review.getByText(t("errors:quizz.tooLarge"), { exact: false }),
+  ).toBeVisible()
+  await expect(
+    review.getByRole("button", { name: t("manager:spreadsheet.confirm") }),
+  ).toBeDisabled()
+  expect(readQuizz(subject)).toBeUndefined()
 })
