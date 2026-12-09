@@ -214,9 +214,20 @@ for (const answersCount of [2, 3]) {
     const players = await Promise.all(
       Array.from({ length: 3 }, () => newPage()),
     )
-    await Promise.all(
-      players.map((p, i) => joinGame(p, pin, `Survey student ${i + 1}`)),
+    await sequential(
+      players.map((player, index) => ({ player, index })),
+      async ({ player, index }) => {
+        await joinGame(player, pin, `Survey student ${index + 1}`)
+      },
     )
+    await Promise.all(
+      players.map(async (_player, i) => {
+        await expect(
+          manager.getByText(`Survey student ${i + 1}`, { exact: true }),
+        ).toBeVisible()
+      }),
+    )
+    await expect(manager.getByText("3", { exact: true })).toBeVisible()
     await startGame(manager)
     await Promise.all(players.map((p, i) => answer(p, labels[i === 2 ? 1 : 0])))
     await expect(
