@@ -1,12 +1,13 @@
 import { Dialog } from "radix-ui"
 import { useTranslation } from "react-i18next"
+import type { SpreadsheetIssue } from "@razzia/web/features/manager/spreadsheet/kahoot"
 import Button from "@razzia/web/components/Button"
 
 export interface Review {
   subject: string
   count: number
-  errors: Array<{ row: number; key: string; message?: string }>
-  warnings: Array<{ row: number; key: string; message?: string }>
+  errors: Array<SpreadsheetIssue & { message?: string }>
+  warnings: Array<SpreadsheetIssue & { message?: string }>
   confirm: () => void
 }
 
@@ -70,12 +71,20 @@ const SpreadsheetReview = ({ review, onClose }: Props) => {
                     <ul className="mt-2 list-disc space-y-2 pl-5">
                       {group.items.map((item, i) => (
                         <li key={i}>
-                          {item.row
-                            ? t("manager:spreadsheet.row", { row: item.row })
-                            : t("manager:spreadsheet.general")}
+                          {item.question &&
+                            `${item.answer ?? "Q"}${item.question}`}
+                          {!item.question &&
+                            (item.row
+                              ? t("manager:spreadsheet.row", { row: item.row })
+                              : t("manager:spreadsheet.general"))}
                           :{" "}
-                          {item.message ??
-                            t(`manager:spreadsheet.issues.${item.key}`)}
+                          {item.length !== undefined && item.limit !== undefined
+                            ? t("manager:spreadsheet.fieldLength", {
+                                count: item.length,
+                                limit: item.limit,
+                              })
+                            : (item.message ??
+                              t(`manager:spreadsheet.issues.${item.key}`))}
                         </li>
                       ))}
                     </ul>

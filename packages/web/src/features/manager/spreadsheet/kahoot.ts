@@ -13,6 +13,10 @@ const MAX_QUESTIONS = 100
 export interface SpreadsheetIssue {
   row: number
   key: string
+  question?: number
+  answer?: string
+  length?: number
+  limit?: number
 }
 
 export interface SpreadsheetReview {
@@ -46,16 +50,29 @@ export const reviewExport = (quizz: QuizzValidated) => {
     }
 
     if (!q.question.trim() || q.question.length > 120) {
-      errors.push(issue(row, "question"))
+      errors.push({
+        ...issue(row, "question"),
+        question: row,
+        length: q.question.length,
+        limit: 120,
+      })
     }
 
-    if (
-      q.answers.length < 2 ||
-      q.answers.length > 4 ||
-      q.answers.some((a) => !a.trim() || a.length > 75)
-    ) {
+    if (q.answers.length < 2 || q.answers.length > 4) {
       errors.push(issue(row, "answers"))
     }
+
+    q.answers.forEach((answer, index) => {
+      if (!answer.trim() || answer.length > 75) {
+        errors.push({
+          ...issue(row, "answers"),
+          question: row,
+          answer: String.fromCharCode(65 + index),
+          length: answer.length,
+          limit: 75,
+        })
+      }
+    })
 
     if (!KAHOOT_TIMES.includes(q.time)) {
       errors.push(issue(row, "time"))
@@ -282,6 +299,8 @@ export const readKahoot = async (
 
   const errors: SpreadsheetIssue[] = []
 
+  let questionNumber = 0
+
   for (let r = header + 1; r <= sheet.rowCount; r += 1) {
     const cells = Array.from({ length: adapted ? 8 : 7 }, (_, i) =>
       sheet.getCell(r, i + column),
@@ -290,6 +309,9 @@ export const readKahoot = async (
     if (cells.every((c) => c.value === null || c.value === "")) {
       continue
     }
+
+    questionNumber += 1
+    const currentQuestion = questionNumber
 
     if (cells.some((c) => typeof c.value === "object" && c.value !== null)) {
       errors.push(issue(r, "cell"))
@@ -354,7 +376,13 @@ export const readKahoot = async (
       }
     }
 
-    errors.push(...rowErrors.map((e) => ({ ...e, row: r })))
+    errors.push(
+      ...rowErrors.map((e) => ({
+        ...e,
+        row: r,
+        ...(e.question ? { question: currentQuestion } : {}),
+      })),
+    )
 
     questions.push(q)
   }
