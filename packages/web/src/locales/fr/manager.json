@@ -116,10 +116,17 @@
       "defaults": "The filename becomes the quiz title. Reading delay: 5 seconds; default scoring; multiple correct answers use strict selection. The spreadsheet contains no media or original game rules.",
       "adapted": "Portuguese layout: A–D answers, topic and explanation preserved; response time defaults to 30 seconds.",
       "worksheets": "Only the question worksheet is imported; other supporting worksheets are not part of the quiz.",
-      "lengths": "Text is preserved in full in Razzia, but exceeds the official Kahoot template limits and blocks export to that template."
+      "lengths": "Text is preserved in full in Razzia, but exceeds the official Kahoot template limits and blocks export to that template.",
+      "fileSize": "The spreadsheet exceeds the 1 MiB file limit.",
+      "fileFormat": "A single question worksheet was not found in a supported template. Use a question template, not a game report.",
+      "fileRead": "This file could not be read as a valid XLSX spreadsheet. Check that it is not damaged or password-protected."
     },
     "summary": "{{subject}} — {{count}} questions",
-    "general": "General"
+    "general": "General",
+    "blocked": "Conversion blocked. Issues to fix: {{count}}.",
+    "ready": "Review the notices before confirming the conversion.",
+    "blockers": "Issues that prevent conversion",
+    "warnings": "Notices"
   },
   "accounts": {
     "login": "Login",

@@ -9,6 +9,9 @@ import AlertDialog from "@razzia/web/components/AlertDialog"
 import Button from "@razzia/web/components/Button"
 import { SkeletonRows } from "@razzia/web/components/Skeleton"
 import { accountQuery } from "@razzia/web/features/manager/accounts"
+import SpreadsheetReview, {
+  type Review,
+} from "@razzia/web/features/manager/components/configurations/SpreadsheetReview"
 import {
   createQuizz,
   deleteQuizz,
@@ -29,16 +32,6 @@ const downloadJson = (data: unknown, filename: string) => {
   a.click()
 
   URL.revokeObjectURL(url)
-}
-
-interface Review {
-  subject: string
-  count: number
-  errors: Array<{ row: number; key: string }>
-
-  warnings: Array<{ row: number; key: string }>
-
-  confirm: () => void
 }
 
 const ConfigManageQuizz = () => {
@@ -88,13 +81,48 @@ const ConfigManageQuizz = () => {
         subject: result.quizz.subject,
         count: result.quizz.questions.length,
         confirm: () => {
-          importQuizz(result.quizz)
+          importQuizz(result.quizz, {
+            onError: (error) =>
+              setReview({
+                subject: result.quizz.subject,
+                count: result.quizz.questions.length,
+                errors: [
+                  {
+                    row: 0,
+                    key: "save",
+                    message: t(
+                      error instanceof ApiError
+                        ? error.key
+                        : "errors:quizz.failedToSave",
+                    ),
+                  },
+                ],
+                warnings: [],
+                confirm: () => setReview(null),
+              }),
+          })
 
           setReview(null)
         },
       })
-    } catch {
-      spreadsheetError()
+    } catch (error) {
+      let key = "fileRead"
+
+      if (error instanceof Error && error.message === "size") {
+        key = "fileSize"
+      }
+
+      if (error instanceof Error && error.message === "template") {
+        key = "fileFormat"
+      }
+
+      setReview({
+        subject: file.name,
+        count: 0,
+        errors: [{ row: 0, key }],
+        warnings: [],
+        confirm: () => setReview(null),
+      })
     } finally {
       setBusy(false)
     }
@@ -261,35 +289,7 @@ const ConfigManageQuizz = () => {
         />
       </div>
       {review && (
-        <section
-          aria-label={t("manager:spreadsheet.review")}
-          className="mb-3 max-h-60 shrink-0 overflow-auto rounded border p-3"
-        >
-          <h3>{t("manager:spreadsheet.review")}</h3>
-          <p>
-            {t("manager:spreadsheet.summary", {
-              subject: review.subject,
-              count: review.count,
-            })}
-          </p>
-          <p>{t("manager:spreadsheet.limits")}</p>
-          <ul>
-            {[...review.errors, ...review.warnings].map((item, i) => (
-              <li key={i}>
-                {item.row
-                  ? t("manager:spreadsheet.row", { row: item.row })
-                  : t("manager:spreadsheet.general")}
-                : {t(`manager:spreadsheet.issues.${item.key}`)}
-              </li>
-            ))}
-          </ul>
-          {review.errors.length === 0 && (
-            <Button onClick={review.confirm}>
-              {t("manager:spreadsheet.confirm")}
-            </Button>
-          )}
-          <Button onClick={() => setReview(null)}>{t("common:cancel")}</Button>
-        </section>
+        <SpreadsheetReview review={review} onClose={() => setReview(null)} />
       )}
       <div className="min-h-0 flex-1 space-y-2 overflow-auto p-0.5">
         {isPending && <SkeletonRows className="h-12" />}
