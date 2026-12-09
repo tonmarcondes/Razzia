@@ -340,3 +340,79 @@ test("shows the server rejection reason when saving a spreadsheet import fails",
   ).toBeDisabled()
   expect(readQuizz(subject)).toBeUndefined()
 })
+
+test("shows separate correction codes and character counts for each invalid field", async ({
+  page,
+}) => {
+  const subject = `Correction map ${Date.now()}`
+  seedQuizz(subject, {
+    questions: [
+      {
+        type: "single",
+        question: "q".repeat(121),
+        answers: ["Yes", "b".repeat(76), "c".repeat(80)],
+        solutions: [0],
+        cooldown: 5,
+        time: 30,
+      },
+    ],
+  })
+  await openQuizzTab(page)
+  await quizzRow(page, subject)
+    .getByTitle(t("manager:spreadsheet.export"))
+    .click()
+  const review = page.getByRole("dialog")
+  await Promise.all(
+    (
+      [
+        ["Q1", 121, 120],
+        ["B1", 76, 75],
+        ["C1", 80, 75],
+      ] as const
+    ).map(([code, count, limit]) =>
+      expect(
+        review.getByText(
+          `${code}: ${t("manager:spreadsheet.fieldLength", { count, limit })}`,
+          { exact: true },
+        ),
+      ).toBeVisible(),
+    ),
+  )
+  await expect(
+    review.getByRole("button", { name: t("manager:spreadsheet.confirm") }),
+  ).toBeDisabled()
+  await page.screenshot({ path: "test-results/spreadsheet-correction-map.png" })
+})
+
+test("maps imported fields to Q5, C12, B30 and C30 instead of worksheet rows", async ({
+  page,
+}) => {
+  await openQuizzTab(page)
+  await page
+    .getByLabel(t("manager:spreadsheet.import"), { exact: true })
+    .setInputFiles("fixtures/spreadsheets/correction-map.xlsx")
+  const review = page.getByRole("dialog")
+  await Promise.all(
+    (
+      [
+        ["Q5", 121, 120],
+        ["C12", 80, 75],
+        ["B30", 76, 75],
+        ["C30", 80, 75],
+      ] as const
+    ).map(([code, count, limit]) =>
+      expect(
+        review.getByText(
+          `${code}: ${t("manager:spreadsheet.fieldLength", { count, limit })}`,
+          { exact: true },
+        ),
+      ).toBeVisible(),
+    ),
+  )
+  await expect(
+    review.getByRole("button", { name: t("manager:spreadsheet.confirm") }),
+  ).toBeDisabled()
+  await page.screenshot({
+    path: "test-results/spreadsheet-import-correction-map.png",
+  })
+})

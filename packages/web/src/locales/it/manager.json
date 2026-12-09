@@ -126,7 +126,8 @@
     "blocked": "Conversion blocked. Issues to fix: {{count}}.",
     "ready": "Review the notices before confirming the conversion.",
     "blockers": "Issues that prevent conversion",
-    "warnings": "Notices"
+    "warnings": "Notices",
+    "fieldLength": "{{count}} characters; maximum {{limit}}. Text must be nonempty and within the limit."
   },
   "accounts": {
     "login": "Login",

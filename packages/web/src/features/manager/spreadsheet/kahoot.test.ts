@@ -85,7 +85,14 @@ describe("Kahoot spreadsheet exchange", () => {
     const result = await readKahoot(await w.xlsx.writeBuffer(), "x")
     expect(result.errors).toEqual(
       expect.arrayContaining([
-        { row: 9, key: "answers" },
+        {
+          row: 9,
+          key: "answers",
+          question: 1,
+          answer: "B",
+          length: 0,
+          limit: 75,
+        },
         { row: 9, key: "solutions" },
         { row: 10, key: "cell" },
       ]),
@@ -169,6 +176,10 @@ describe("Portuguese question workbook", () => {
     expect(reviewExport(result.quizz).errors).toContainEqual({
       row: 1,
       key: "answers",
+      question: 1,
+      answer: "A",
+      length: 90,
+      limit: 75,
     })
   })
   it("rejects ambiguous worksheets", async () => {
@@ -299,5 +310,46 @@ describe("Kahoot template without a numbering column", () => {
     await expect(
       readKahoot(await workbook.xlsx.writeBuffer(), "Test"),
     ).rejects.toThrow("template")
+  })
+})
+
+describe("spreadsheet correction map", () => {
+  it("identifies each invalid alternative and question independently of header and blank rows", async () => {
+    const w = new ExcelJS.Workbook()
+    await w.xlsx.load(await writeKahoot(quiz()))
+    const [s] = w.worksheets
+    s.getCell("B9").value = "q".repeat(121)
+    s.getCell("D9").value = "b".repeat(76)
+    s.getCell("E9").value = "c".repeat(80)
+    s.getRow(11).values = [99, "Next", "Yes", "No", "c".repeat(77), "", 30, 1]
+    const result = await readKahoot(await w.xlsx.writeBuffer(), "Map")
+    expect(result.errors).toEqual([
+      { row: 9, key: "question", question: 1, length: 121, limit: 120 },
+      {
+        row: 9,
+        key: "answers",
+        question: 1,
+        answer: "B",
+        length: 76,
+        limit: 75,
+      },
+      {
+        row: 9,
+        key: "answers",
+        question: 1,
+        answer: "C",
+        length: 80,
+        limit: 75,
+      },
+      {
+        row: 11,
+        key: "answers",
+        question: 2,
+        answer: "C",
+        length: 77,
+        limit: 75,
+      },
+    ])
+    expect(result.quizz.questions[0].answers[2]).toHaveLength(80)
   })
 })

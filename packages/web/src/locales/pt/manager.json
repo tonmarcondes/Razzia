@@ -126,7 +126,8 @@
     "blocked": "Conversão bloqueada. Problemas para corrigir: {{count}}.",
     "ready": "Confira os avisos antes de confirmar a conversão.",
     "blockers": "Problemas que impedem a conversão",
-    "warnings": "Avisos"
+    "warnings": "Avisos",
+    "fieldLength": "{{count}} caracteres; máximo de {{limit}}. O texto deve ser preenchido e respeitar o limite."
   },
   "accounts": {
     "login": "Login",
