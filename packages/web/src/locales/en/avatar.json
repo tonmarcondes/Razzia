@@ -208,5 +208,11 @@
       "normal": "Normal",
       "large": "Large nose"
     }
-  }
+  },
+  "style": "Avatar style",
+  "styles": {
+    "realistic": "Realistic",
+    "buildingToy": "Classic — complete catalog"
+  },
+  "realisticCatalog": "Choose your features, clothes and accessories. Your avatar will be used in this game."
 }

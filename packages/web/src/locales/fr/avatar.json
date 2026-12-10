@@ -208,5 +208,11 @@
       "normal": "Normal",
       "large": "Large nose"
     }
-  }
+  },
+  "style": "Avatar style",
+  "styles": {
+    "realistic": "Realistic",
+    "buildingToy": "Classic — complete catalog"
+  },
+  "realisticCatalog": "Choisissez vos traits, vêtements et accessoires. Votre avatar sera utilisé dans cette partie."
 }

@@ -208,5 +208,11 @@
       "normal": "Padrão",
       "large": "Nariz grande"
     }
-  }
+  },
+  "style": "Estilo do avatar",
+  "styles": {
+    "realistic": "Realista",
+    "buildingToy": "Clássico — catálogo completo"
+  },
+  "realisticCatalog": "Escolha seus traços, roupas e acessórios. Seu avatar será usado nesta partida."
 }

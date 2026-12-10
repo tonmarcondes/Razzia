@@ -60,6 +60,9 @@ test("creates a mobile avatar and retains it through reload, ranking and final r
   const editor = player.getByRole("region", { name: t("avatar:title") })
   await expect(editor).toBeVisible()
   await editor
+    .getByLabel(t("avatar:style"), { exact: true })
+    .selectOption("building-toy")
+  await editor
     .getByRole("button", { name: t("avatar:categories.base"), exact: true })
     .click()
   await editor
@@ -234,6 +237,9 @@ test("renders distinct new accessories for six simultaneous players and preserve
       const editor = player.getByRole("region", {
         name: playerText("avatar:title"),
       })
+      await editor
+        .getByLabel(playerText("avatar:style"), { exact: true })
+        .selectOption("building-toy")
       await editor
         .getByLabel(playerText("avatar:fields.nose"), { exact: true })
         .selectOption("large")

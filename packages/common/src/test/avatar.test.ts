@@ -48,3 +48,31 @@ test("loads existing avatars without a nose field and validates the new accessor
     false,
   )
 })
+
+test("keeps unversioned historical avatars and selects supported realistic defaults", async () => {
+  const { isRealisticAvatar, toRealisticAvatar, realisticHairSupportsHat } =
+    await import("../avatar")
+  const classic = randomAvatar("building-toy")
+  expect(avatarSchema.parse(classic).style).toBeUndefined()
+  expect(isRealisticAvatar(classic)).toBe(false)
+  for (let i = 0; i < 100; i += 1) {
+    const avatar = randomAvatar()
+    expect(avatar.style).toBe("realistic")
+    expect(isRealisticAvatar(avatar)).toBe(true)
+    expect(realisticHairSupportsHat(avatar.hair, avatar.hat)).toBe(true)
+  }
+  expect(
+    toRealisticAvatar({ ...classic, hair: "bun", hat: "pilot" }),
+  ).toMatchObject({ hair: "bald", hat: "pilot" })
+  expect(
+    avatarSchema.safeParse({ ...classic, style: "https://example.com/avatar" })
+      .success,
+  ).toBe(false)
+  expect(
+    isRealisticAvatar({
+      ...toRealisticAvatar(classic),
+      hair: "bun",
+      hat: "pilot",
+    }),
+  ).toBe(false)
+})

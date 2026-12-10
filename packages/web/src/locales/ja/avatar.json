@@ -208,5 +208,11 @@
       "normal": "Normal",
       "large": "Large nose"
     }
-  }
+  },
+  "style": "Avatar style",
+  "styles": {
+    "realistic": "Realistic",
+    "buildingToy": "Classic — complete catalog"
+  },
+  "realisticCatalog": "顔の特徴、服、アクセサリーを選んでください。アバターはこのゲームで使用されます。"
 }

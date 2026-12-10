@@ -208,5 +208,11 @@
       "normal": "Normal",
       "large": "Large nose"
     }
-  }
+  },
+  "style": "Avatar style",
+  "styles": {
+    "realistic": "Realistic",
+    "buildingToy": "Classic — complete catalog"
+  },
+  "realisticCatalog": "Wybierz cechy wyglądu, ubrania i dodatki. Twój awatar będzie używany w tej rozgrywce."
 }

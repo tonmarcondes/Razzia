@@ -208,5 +208,11 @@
       "normal": "Normal",
       "large": "Large nose"
     }
-  }
+  },
+  "style": "Avatar style",
+  "styles": {
+    "realistic": "Realistic",
+    "buildingToy": "Classic — complete catalog"
+  },
+  "realisticCatalog": "Chọn đặc điểm, quần áo và phụ kiện. Ảnh đại diện của bạn sẽ được dùng trong lượt chơi này."
 }

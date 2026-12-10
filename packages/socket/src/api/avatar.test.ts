@@ -111,3 +111,78 @@ test("rejects unknown options and ignores avatars when the host disables the fea
 
   expect((await verifyJoinTicket(result.ticket)).avatar).toBeUndefined()
 })
+
+const joinCapacityPlayer = async ({
+  game,
+  fake,
+  classIndex,
+  studentIndex,
+}: {
+  game: Game
+  fake: ReturnType<typeof createFakeIo>
+  classIndex: number
+  studentIndex: number
+}) => {
+  const client = `synthetic-avatar-${classIndex}-${studentIndex}`
+  const { token } = await mintToken(client, SESSION_ROLES.PLAYER)
+  const request = (extra: Record<string, unknown> = {}) =>
+    app.request("/api/games/join", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        inviteCode: game.inviteCode,
+        username: `Student ${classIndex}-${studentIndex}`,
+        ...extra,
+      }),
+    })
+  const reserved = responseSchema.parse(await (await request()).json())
+  expect(reserved.avatarSetup?.avatar.style).toBe("realistic")
+  const avatar = randomAvatar()
+  const ready = responseSchema.parse(
+    await (await request({ avatarReady: true, avatar })).json(),
+  )
+
+  if (!ready.ticket) {
+    throw Error("Missing capacity ticket")
+  }
+
+  const claims = await verifyJoinTicket(ready.ticket)
+  expect(claims.gameId).toBe(game.gameId)
+  expect(claims.avatar).toEqual(avatar)
+  expect(
+    game.join(fake.createSocket(client), claims.username, claims.avatar),
+  ).toBeNull()
+}
+
+test("isolates realistic selections for ten classes of thirty participants", async () => {
+  const classrooms = Array.from({ length: 10 }, (_, index) => {
+    const fake = createFakeIo()
+    const game = new Game(
+      fake.io,
+      `synthetic-host-${index}`,
+      createQuizz([createQuestion()]),
+    )
+    game.updateSettings({ avatars: { enabled: true, seconds: 180 } })
+    Registry.getInstance().addGame(game)
+
+    return { fake, game }
+  })
+  await Promise.all(
+    classrooms.flatMap(({ game, fake }, classIndex) =>
+      Array.from({ length: 30 }, (_, studentIndex) =>
+        joinCapacityPlayer({ game, fake, classIndex, studentIndex }),
+      ),
+    ),
+  )
+  for (const { game } of classrooms) {
+    expect(game.players).toHaveLength(30)
+    expect(
+      game.players.every(
+        (player) => avatarSchema.safeParse(player.avatar).success,
+      ),
+    ).toBe(true)
+  }
+}, 15000)
