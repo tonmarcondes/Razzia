@@ -178,5 +178,15 @@
     "private": "Private",
     "public": "Public",
     "readOnly": "Public · read only"
+  },
+  "quizInformation": {
+    "title": "Quiz information",
+    "open": "Information about {{subject}}",
+    "creator": "Created by",
+    "createdAt": "Created in the system on",
+    "popularity": "Popularity",
+    "games": "Games started: {{count}}",
+    "hint": "Counts actual starts and linked historical results, not just opening a lobby. Available to administrators or for public quizzes to signed-in teachers.",
+    "unavailable": "Information is unavailable or you do not have access."
   }
 }

@@ -175,5 +175,15 @@
     "private": "Particular",
     "public": "Público",
     "readOnly": "Público · somente leitura"
+  },
+  "quizInformation": {
+    "title": "Informações do quiz",
+    "open": "Informações de {{subject}}",
+    "creator": "Criado por",
+    "createdAt": "Criado no sistema em",
+    "popularity": "Popularidade",
+    "games": "Partidas iniciadas: {{count}}",
+    "hint": "Contabiliza partidas realmente iniciadas e resultados históricos vinculados. Não conta apenas a abertura da sala. Os dados ficam disponíveis para administradores ou em quizzes públicos para professores logados.",
+    "unavailable": "As informações não estão disponíveis ou você não tem acesso."
   }
 }

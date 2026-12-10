@@ -10,6 +10,8 @@ import Button from "@razzia/web/components/Button"
 import Skeleton, { SkeletonRows } from "@razzia/web/components/Skeleton"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { createStatus } from "@razzia/web/features/game/utils/createStatus"
+import { accountQuery } from "@razzia/web/features/manager/accounts"
+import QuizInformation from "@razzia/web/features/manager/components/configurations/QuizInformation"
 import {
   createGame,
   quizzListQuery,
@@ -17,6 +19,7 @@ import {
 import { ApiError } from "@razzia/web/lib/api"
 
 const ConfigSelectQuizz = () => {
+  const { data: me } = useQuery(accountQuery())
   const { data, isPending } = useQuery(quizzListQuery())
   const { updateManager } = useManagerStore()
   const [selected, setSelected] = useState<string | null>(null)
@@ -83,26 +86,31 @@ const ConfigSelectQuizz = () => {
       )}
       <div className="min-h-0 flex-1 space-y-2 overflow-auto p-0.5">
         {quizzList.map((quizz) => (
-          <button
-            key={quizz.id}
-            className="flex h-12 w-full items-center justify-between rounded-md border-2 border-accent p-3"
-            onClick={handleSelect(quizz.id)}
-          >
-            <p className="truncate font-medium text-foreground">
-              {quizz.subject}
-            </p>
-
-            <div
-              className={clsx(
-                "size-6 rounded bg-muted",
-                selected === quizz.id && "border-primary/80 bg-primary",
-              )}
+          <div key={quizz.id} className="flex items-center gap-1">
+            <button
+              className="flex h-12 w-full items-center justify-between rounded-md border-2 border-accent p-3"
+              onClick={handleSelect(quizz.id)}
             >
-              {selected === quizz.id && (
-                <Check className="size-full stroke-4 p-1 text-white" />
-              )}
-            </div>
-          </button>
+              <p className="truncate font-medium text-foreground">
+                {quizz.subject}
+              </p>
+
+              <div
+                className={clsx(
+                  "size-6 rounded bg-muted",
+                  selected === quizz.id && "border-primary/80 bg-primary",
+                )}
+              >
+                {selected === quizz.id && (
+                  <Check className="size-full stroke-4 p-1 text-white" />
+                )}
+              </div>
+            </button>
+            {(me?.user?.role === "admin" ||
+              ("visibility" in quizz && quizz.visibility === "public")) && (
+              <QuizInformation id={quizz.id} subject={quizz.subject} />
+            )}
+          </div>
         ))}
         {!quizzList.length && (
           <div className="my-8 text-center text-muted-foreground">
