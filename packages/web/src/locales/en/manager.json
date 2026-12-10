@@ -49,7 +49,8 @@
     "quizz": "Quizz",
     "results": "Results",
     "appearance": "Appearance",
-    "accounts": "Account and users"
+    "accounts": "Account and users",
+    "live": "Live games"
   },
   "appearance": {
     "identity": "Identity",
@@ -175,5 +176,34 @@
     "private": "Private",
     "public": "Public",
     "readOnly": "Public · read only"
+  },
+  "live": {
+    "title": "Live games",
+    "description": "Read-only administrative observation. Does not add players or change the game. Approximate refresh: 1 second.",
+    "unavailable": "Unable to load games. Check your administrator access.",
+    "empty": "No active games.",
+    "teacher": "Teacher",
+    "unknown": "Unknown",
+    "participants": "Participants: {{count}}",
+    "progress": "Question {{current}} of {{total}}",
+    "hostDisconnected": "Host disconnected",
+    "observe": "Observe",
+    "observation": "Game observation",
+    "ended": "The game ended or your access is no longer available.",
+    "responses": "Responses: {{count}} of {{total}}",
+    "ranking": "Leaderboard",
+    "phases": {
+      "SHOW_ROOM": "Waiting for players",
+      "SHOW_START": "Starting",
+      "SHOW_PREPARED": "Preparing question",
+      "SHOW_QUESTION": "Reading question",
+      "SELECT_ANSWER": "Answering",
+      "SHOW_RESULT": "Result",
+      "SHOW_RESPONSES": "Answer distribution",
+      "SHOW_LEADERBOARD": "Intermediate leaderboard",
+      "FINISHED": "Final podium",
+      "SUMMARY": "Summary",
+      "WAIT": "Waiting"
+    }
   }
 }

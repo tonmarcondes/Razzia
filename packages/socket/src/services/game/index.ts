@@ -86,6 +86,36 @@ class Game {
     { name: Status; data: StatusDataMap[Status] }
   >()
 
+  private observationStatus: {
+    name: Status
+    data: StatusDataMap[Status]
+  } | null = null
+
+  observe() {
+    const state = this.observationStatus
+    const data = state?.data
+
+    return {
+      phase: state?.name ?? STATUS.SHOW_ROOM,
+      subject: this.appliedQuiz.subject,
+      managerConnected: this.manager.connected,
+      playerCount: this.players.length,
+      connectedPlayers: this.players.filter((p) => p.connected).length,
+      ...this.round.progress,
+      questionNumber: state ? this.round.progress.questionNumber : 0,
+      totalQuestions: this.appliedQuiz.questions.length,
+      question: data && "question" in data ? data.question : null,
+      answers: data && "answers" in data ? data.answers : [],
+      responses: data && "responses" in data ? data.responses : null,
+      solutions: data && "solutions" in data ? data.solutions : undefined,
+      media: data && "media" in data ? data.media : undefined,
+      note: data && "note" in data ? data.note : undefined,
+      leaderboard: this.players
+        .map(({ username, points, avatar }) => ({ username, points, avatar }))
+        .sort((a, b) => b.points - a.points),
+    }
+  }
+
   readonly appliedQuiz: Quizz
 
   constructor(
@@ -182,6 +212,7 @@ class Game {
   private broadcastStatus<T extends Status>(status: T, data: StatusDataMap[T]) {
     const statusData = { name: status, data }
     this.lastBroadcastStatus = statusData
+    this.observationStatus = statusData
     this.io.to(this.gameId).emit(EVENTS.GAME.STATUS, statusData)
   }
 
@@ -194,6 +225,7 @@ class Game {
 
     if (this._manager.id === target) {
       this.managerStatus = statusData
+      this.observationStatus = statusData
     } else {
       this.playerStatus.set(target, statusData)
     }

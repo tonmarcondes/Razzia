@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
-import { LogOut, Palette, UsersRound } from "lucide-react"
+import { LogOut, Palette, UsersRound, Radio } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import Button from "@razzia/web/components/Button"
@@ -13,6 +13,7 @@ import {
 } from "@razzia/web/features/manager/accounts"
 import ConfigAccounts from "@razzia/web/features/manager/components/configurations/ConfigAccounts"
 import ConfigAppearance from "@razzia/web/features/manager/components/configurations/ConfigAppearance"
+import ConfigLiveGames from "@razzia/web/features/manager/components/configurations/ConfigLiveGames"
 import ConfigManageQuizz from "@razzia/web/features/manager/components/configurations/ConfigManageQuizz"
 import ConfigResults from "@razzia/web/features/manager/components/configurations/ConfigResults"
 import ConfigSelectQuizz from "@razzia/web/features/manager/components/configurations/ConfigSelectQuizz"
@@ -52,10 +53,17 @@ const Configurations = () => {
                 me?.user?.role === "admin"),
           ),
           { nameKey: "manager:tabs.accounts", component: ConfigAccounts },
+          ...(me?.user?.role === "admin" && !me.user.mustReset
+            ? [{ nameKey: "manager:tabs.live", component: ConfigLiveGames }]
+            : []),
         ]
       : baseTabs
   const [selectedTab, setSelectedTab] = useState(() => {
-    const indexes: Record<string, number> = { "#appearance": 3, "#accounts": 4 }
+    const indexes: Record<string, number> = {
+      "#appearance": 3,
+      "#accounts": 4,
+      "#live": 5,
+    }
 
     return indexes[window.location.hash] ?? 0
   })
@@ -67,13 +75,15 @@ const Configurations = () => {
   const TabComponent = tabs[activeIndex].component
   const wide =
     tabs[activeIndex].nameKey === "manager:tabs.appearance" ||
-    tabs[activeIndex].nameKey === "manager:tabs.accounts"
+    tabs[activeIndex].nameKey === "manager:tabs.accounts" ||
+    tabs[activeIndex].nameKey === "manager:tabs.live"
 
   const handleSelect = (index: number) => () => {
     setSelectedTab(index)
     const hashes: Record<string, string> = {
       "manager:tabs.appearance": "#appearance",
       "manager:tabs.accounts": "#accounts",
+      "manager:tabs.live": "#live",
     }
     window.history.replaceState(
       window.history.state,
@@ -144,9 +154,14 @@ const Configurations = () => {
             {tab.nameKey === "manager:tabs.accounts" && (
               <UsersRound className="mx-auto size-5" aria-hidden="true" />
             )}
-            {!["manager:tabs.appearance", "manager:tabs.accounts"].includes(
-              tab.nameKey,
-            ) && t(tab.nameKey)}
+            {tab.nameKey === "manager:tabs.live" && (
+              <Radio className="mx-auto size-5" aria-hidden="true" />
+            )}
+            {![
+              "manager:tabs.appearance",
+              "manager:tabs.accounts",
+              "manager:tabs.live",
+            ].includes(tab.nameKey) && t(tab.nameKey)}
           </ConfigTabButton>
         ))}
       </div>
