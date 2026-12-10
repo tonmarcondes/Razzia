@@ -104,6 +104,22 @@ test("customizes realistic avatars for six mobile students and retains their sel
           .getByLabel(t(`avatar:fields.${field}`), { exact: true })
           .selectOption(value)
       }, Promise.resolve())
+      await editor
+        .getByRole("button", {
+          name: t("avatar:categories.clothes"),
+          exact: true,
+        })
+        .click()
+      const color = editor.getByLabel(t("avatar:fields.clothesColor"), {
+        exact: true,
+      })
+
+      if (["tshirt", "hoodie"].includes(variants[i].clothes)) {
+        await color.selectOption(i === 0 ? "pink" : "red")
+      } else {
+        await expect(color).toHaveCount(0)
+      }
+
       await expect(editor.getByRole("img")).toHaveAttribute(
         "data-avatar-style",
         "realistic",
@@ -113,6 +129,13 @@ test("customizes realistic avatars for six mobile students and retains their sel
         "data-avatar-style",
         "realistic",
       )
+
+      if (i === 0 || i === 4) {
+        await editor.screenshot({
+          path: `test-results/realistic-mobile-${i}.png`,
+        })
+      }
+
       await editor
         .getByRole("button", { name: t("avatar:confirm"), exact: true })
         .click()
@@ -181,5 +204,12 @@ test("customizes realistic avatars for six mobile students and retains their sel
     expect(
       report?.players.find((p) => p.username === `Realistic ${i + 1}`)?.avatar,
     ).toMatchObject({ ...variant, style: "realistic", glasses: "round" })
+
+    if (["tshirt", "hoodie"].includes(variant.clothes)) {
+      expect(
+        report?.players.find((p) => p.username === `Realistic ${i + 1}`)?.avatar
+          .clothesColor,
+      ).toBe(i === 0 ? "pink" : "red")
+    }
   }
 })

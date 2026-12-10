@@ -11,6 +11,18 @@ interface Layer {
   y?: number
 }
 
+const clothesLayer = (avatar: RealisticAvatarModel) => {
+  if (avatar.clothes === "tshirt" && avatar.clothesColor === "green") {
+    return undefined
+  }
+
+  if (avatar.clothes === "tshirt" || avatar.clothes === "hoodie") {
+    return catalog.clothesColors[avatar.clothes][avatar.clothesColor]
+  }
+
+  return catalog.clothes[avatar.clothes]
+}
+
 const RealisticAvatar = ({
   avatar,
   className = "size-14",
@@ -30,8 +42,7 @@ const RealisticAvatar = ({
   }
 
   const skin = catalog.skin[avatar.skin]
-  const clothes =
-    avatar.clothes === "tshirt" ? undefined : catalog.clothes[avatar.clothes]
+  const clothes = clothesLayer(avatar)
   const layers: Layer[] = [
     ...catalog.hair[avatar.hair],
     { src: skin.base, order: 0, crop: clothes ? "head" : undefined },

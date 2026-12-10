@@ -17,6 +17,14 @@ const urls = (value: unknown): string[] => {
 }
 
 test("ships every realistic selection as a local immutable WebP asset", () => {
+  for (const colors of Object.values(catalog.clothesColors)) {
+    expect(Object.keys(colors).sort()).toEqual(
+      [...REALISTIC_AVATAR_OPTIONS.clothesColor].sort(),
+    )
+    expect(new Set(Object.values(colors).map((layer) => layer.src)).size).toBe(
+      8,
+    )
+  }
   expect(Object.keys(catalog.hair).sort()).toEqual(
     [...REALISTIC_AVATAR_OPTIONS.hair].sort(),
   )

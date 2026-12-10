@@ -528,5 +528,75 @@
         }
       ]
     }
+  },
+  "clothesColors": {
+    "tshirt": {
+      "navy": {
+        "src": "/avatars/realistic-v1/0d31e456a489db2b.webp",
+        "y": 0
+      },
+      "grey": {
+        "src": "/avatars/realistic-v1/da78adb91a7ca3a3.webp",
+        "y": 0
+      },
+      "red": {
+        "src": "/avatars/realistic-v1/6a6402c16eebfc53.webp",
+        "y": 0
+      },
+      "yellow": {
+        "src": "/avatars/realistic-v1/771acddc72f4a1f3.webp",
+        "y": 0
+      },
+      "green": {
+        "src": "/avatars/realistic-v1/4ab7433fae8fbc66.webp",
+        "y": 0
+      },
+      "blue": {
+        "src": "/avatars/realistic-v1/77fe15341f00a474.webp",
+        "y": 0
+      },
+      "pink": {
+        "src": "/avatars/realistic-v1/b3e963eda4270a0f.webp",
+        "y": 0
+      },
+      "purple": {
+        "src": "/avatars/realistic-v1/876dbeb77ca24ba8.webp",
+        "y": 0
+      }
+    },
+    "hoodie": {
+      "navy": {
+        "src": "/avatars/realistic-v1/f0179f6ff198265c.webp",
+        "y": 0
+      },
+      "grey": {
+        "src": "/avatars/realistic-v1/f701fc008817deb8.webp",
+        "y": 0
+      },
+      "red": {
+        "src": "/avatars/realistic-v1/7453644a32e44578.webp",
+        "y": 0
+      },
+      "yellow": {
+        "src": "/avatars/realistic-v1/8db247dbd1aab760.webp",
+        "y": 0
+      },
+      "green": {
+        "src": "/avatars/realistic-v1/2c7a3ea127965236.webp",
+        "y": 0
+      },
+      "blue": {
+        "src": "/avatars/realistic-v1/eaf3042a859f1d26.webp",
+        "y": 0
+      },
+      "pink": {
+        "src": "/avatars/realistic-v1/841bf97653ca636a.webp",
+        "y": 0
+      },
+      "purple": {
+        "src": "/avatars/realistic-v1/9ca9a3d107e1fd9e.webp",
+        "y": 0
+      }
+    }
   }
 }

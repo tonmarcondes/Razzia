@@ -186,7 +186,7 @@ export const REALISTIC_AVATAR_OPTIONS = {
   hair: AVATAR_OPTIONS.hair,
   hairColor: ["brown"],
   clothes: AVATAR_OPTIONS.clothes,
-  clothesColor: ["green"],
+  clothesColor: AVATAR_OPTIONS.clothesColor,
   badge: AVATAR_OPTIONS.badge,
   hat: AVATAR_OPTIONS.hat,
   headset: AVATAR_OPTIONS.headset,

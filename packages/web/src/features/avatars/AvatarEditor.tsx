@@ -129,13 +129,14 @@ const AvatarEditor = ({
           disabled={remaining === 0 || busy}
           aria-label={t("avatar:style")}
           value={selected.style ?? "building-toy"}
-          onChange={(event) =>
+          onChange={(event) => {
+            setCategory("base")
             setSelected((a) =>
               event.target.value === "realistic"
                 ? toRealisticAvatar(a)
                 : { ...a, style: "building-toy" },
             )
-          }
+          }}
         >
           <option value="realistic">{t("avatar:styles.realistic")}</option>
           <option value="building-toy">{t("avatar:styles.buildingToy")}</option>
@@ -175,7 +176,9 @@ const AvatarEditor = ({
           .filter(
             (key) =>
               selected.style !== "realistic" ||
-              REALISTIC_AVATAR_OPTIONS[key].length > 1,
+              (REALISTIC_AVATAR_OPTIONS[key].length > 1 &&
+                (key !== "clothesColor" ||
+                  ["tshirt", "hoodie"].includes(selected.clothes))),
           )
           .map((key) => (
             <label key={key} className="flex flex-col gap-1 font-semibold">
