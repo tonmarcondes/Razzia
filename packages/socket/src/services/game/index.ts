@@ -240,25 +240,39 @@ class Game {
       return "errors:game.locked"
     }
 
-    if (this._settings.generatedUsernames) {
-      const taken = this.playerManager.getAll().map((player) => player.username)
+    const chosenUsername = this._settings.generatedUsernames
+      ? createNickname(
+          this.playerManager.getAll().map((player) => player.username),
+        )
+      : username
 
-      return this.playerManager.join(
-        socket,
-        createNickname(taken),
-        this.settings.avatars.enabled ? (avatar ?? randomAvatar()) : undefined,
-      )
-    }
-
-    if (!username) {
+    if (!chosenUsername) {
       return "errors:auth.usernameTooShort"
     }
 
-    return this.playerManager.join(
+    const error = this.playerManager.join(
       socket,
-      username,
+      chosenUsername,
       this.settings.avatars.enabled ? (avatar ?? randomAvatar()) : undefined,
     )
+
+    if (!error && this.started) {
+      const question = this.round.getReconnectInfo()
+
+      if (question) {
+        socket.emit(EVENTS.GAME.UPDATE_QUESTION, question)
+      }
+
+      if (this.managerStatus) {
+        this.sendStatus(socket.id, STATUS.WAIT, {
+          text: "game:waitingForNextQuestion",
+        })
+      } else if (this.lastBroadcastStatus) {
+        socket.emit(EVENTS.GAME.STATUS, this.lastBroadcastStatus)
+      }
+    }
+
+    return error
   }
 
   isUsernameTaken(username: string): boolean {

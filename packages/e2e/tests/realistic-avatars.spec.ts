@@ -5,6 +5,16 @@ import { t } from "@razzia/e2e/utils/i18n"
 import { createGame, startGame, next } from "@razzia/e2e/utils/manager"
 import { answer } from "@razzia/e2e/utils/player"
 
+const decodeAvatarImages = async () => {
+  await Promise.all(
+    Array.from(document.querySelectorAll("image"), async (node) => {
+      const image = new Image()
+      image.src = node.getAttribute("href") ?? ""
+      await image.decode()
+    }),
+  )
+}
+
 const podiumRevealed = (nodes: Array<HTMLElement | SVGElement>) =>
   nodes.every(
     (node) =>
@@ -21,6 +31,94 @@ const revealAnimationsComplete = () =>
         animation.animationName !== "spotlightAnim" ||
         animation.playState === "finished",
     )
+
+test("synchronizes an avatar ticket delivered after the question starts", async ({
+  page: manager,
+  newPage,
+}) => {
+  const subject = `Delayed avatar ${Date.now()}`
+  seedQuizz(subject, {
+    questions: [
+      {
+        type: "single",
+        question: "Choose yes",
+        answers: ["Yes", "No"],
+        solutions: [0],
+        cooldown: 3,
+        time: -1,
+      },
+    ],
+  })
+  const pin = await createGame(manager, subject)
+  await manager.getByRole("button", { name: t("game:settings.title") }).click()
+  const settings = manager.getByRole("dialog")
+  await settings.getByRole("switch", { name: t("avatar:enabled") }).click()
+  await settings.getByLabel(t("avatar:seconds")).fill("180")
+  await settings
+    .getByRole("button", { name: t("common:save"), exact: true })
+    .click()
+  const early = await newPage()
+  await early.goto(`/?pin=${pin}`)
+  await early
+    .getByPlaceholder(t("game:usernamePlaceholder"))
+    .fill("Early avatar")
+  await early
+    .getByRole("button", { name: t("common:submit"), exact: true })
+    .click()
+  await early
+    .getByRole("button", { name: t("avatar:confirm"), exact: true })
+    .click()
+  await expect(manager.getByText("Early avatar", { exact: true })).toBeVisible()
+  const late = await newPage()
+  const gate = Promise.withResolvers<undefined>()
+  const ticketIssued = Promise.withResolvers<undefined>()
+  await late.route("**/api/games/join", async (route) => {
+    const body = route.request().postDataJSON() as { avatarReady?: boolean }
+
+    if (!body.avatarReady) {
+      await route.continue()
+
+      return
+    }
+
+    const response = await route.fetch()
+    ticketIssued.resolve(undefined)
+    await gate.promise
+    await route.fulfill({ response })
+  })
+  await late.goto(`/?pin=${pin}`)
+  await late
+    .getByPlaceholder(t("game:usernamePlaceholder"))
+    .fill("Delayed avatar")
+  await late
+    .getByRole("button", { name: t("common:submit"), exact: true })
+    .click()
+  const confirming = late
+    .getByRole("button", { name: t("avatar:confirm"), exact: true })
+    .click()
+
+  try {
+    await ticketIssued.promise
+    await startGame(manager)
+    await expect(
+      early.getByRole("button", { name: "A Yes", exact: true }),
+    ).toBeVisible()
+    gate.resolve(undefined)
+    await confirming
+    await expect(
+      late.getByRole("button", { name: "A Yes", exact: true }),
+    ).toBeVisible()
+    await answer(late, "Yes")
+    await answer(early, "Yes")
+    await next(manager)
+    await expect(manager.getByText(subject, { exact: true })).toBeVisible()
+    await expect(
+      manager.getByText("Delayed avatar", { exact: true }),
+    ).toBeVisible()
+  } finally {
+    gate.resolve(undefined)
+  }
+})
 
 test("customizes realistic avatars for six mobile students and retains their selections", async ({
   page: manager,
@@ -48,12 +146,90 @@ test("customizes realistic avatars for six mobile students and retains their sel
     .getByRole("button", { name: t("common:save"), exact: true })
     .click()
   const variants = [
-    { hair: "long", clothes: "tshirt", hat: "santa", skin: "deep" },
-    { hair: "short", clothes: "uniformNavy", hat: "pilot", skin: "tan" },
-    { hair: "bald", clothes: "uniformGrey", hat: "chef", skin: "medium" },
-    { hair: "curly", clothes: "vest", hat: "none", skin: "light" },
-    { hair: "bun", clothes: "hoodie", hat: "none", skin: "sky" },
-    { hair: "braids", clothes: "plaid", hat: "none", skin: "golden" },
+    {
+      hair: "long",
+      hairColor: "pink",
+      clothes: "tshirt",
+      hat: "santa",
+      skin: "deep",
+      eyes: "hearts",
+      brows: "thick",
+      mouth: "missingTooth",
+      lipstick: "purple",
+      shadow: "blue",
+      nose: "normal",
+      ears: "normal",
+    },
+    {
+      hair: "short",
+      hairColor: "neonBlue",
+      clothes: "uniformNavy",
+      hat: "pilot",
+      skin: "tan",
+      eyes: "wink",
+      brows: "angry",
+      mouth: "tongue",
+      lipstick: "pink",
+      shadow: "none",
+      nose: "large",
+      ears: "large",
+    },
+    {
+      hair: "bald",
+      hairColor: "brown",
+      clothes: "uniformGrey",
+      hat: "chef",
+      skin: "medium",
+      eyes: "sleepy",
+      brows: "fine",
+      mouth: "yawn",
+      lipstick: "none",
+      shadow: "pink",
+      nose: "normal",
+      ears: "large",
+    },
+    {
+      hair: "curly",
+      hairColor: "blond",
+      clothes: "vest",
+      hat: "none",
+      skin: "light",
+      eyes: "surprised",
+      brows: "slit",
+      mouth: "surprised",
+      lipstick: "none",
+      shadow: "purple",
+      nose: "normal",
+      ears: "normal",
+    },
+    {
+      hair: "bun",
+      hairColor: "black",
+      clothes: "hoodie",
+      hat: "none",
+      skin: "sky",
+      eyes: "confused",
+      brows: "unibrow",
+      mouth: "dirtyTooth",
+      lipstick: "red",
+      shadow: "none",
+      nose: "normal",
+      ears: "normal",
+    },
+    {
+      hair: "braids",
+      hairColor: "red",
+      clothes: "plaid",
+      hat: "none",
+      skin: "golden",
+      eyes: "normal",
+      brows: "fine",
+      mouth: "zipper",
+      lipstick: "red",
+      shadow: "none",
+      nose: "normal",
+      ears: "normal",
+    },
   ] as const
   const players = await Promise.all(
     variants.map(() =>
@@ -79,8 +255,17 @@ test("customizes realistic avatars for six mobile students and retains their sel
       ).toHaveValue("realistic")
       await [
         ["base", "skin", variants[i].skin],
+        ["base", "nose", variants[i].nose],
+        ["base", "ears", variants[i].ears],
         ["accessories", "hat", "none"],
         ["hair", "hair", variants[i].hair],
+        ["hair", "hairColor", variants[i].hairColor],
+        ["brows", "brows", variants[i].brows],
+        ["eyes", "eyes", variants[i].eyes],
+        ["mouth", "mouth", variants[i].mouth],
+        ["mouth", "lipstick", variants[i].lipstick],
+        ["eyes", "shadow", variants[i].shadow],
+        ["detail", "detail", "none"],
         ["clothes", "clothes", variants[i].clothes],
         ["accessories", "hat", variants[i].hat],
         ["eyes", "glasses", "round"],
@@ -131,9 +316,26 @@ test("customizes realistic avatars for six mobile students and retains their sel
       )
 
       if (i === 0 || i === 4) {
+        await player.evaluate(decodeAvatarImages)
         await editor.screenshot({
           path: `test-results/realistic-mobile-${i}.png`,
         })
+        const markup = await editor.getByRole("img").evaluate((node) => {
+          const copy = node.cloneNode(true) as SVGElement
+          copy.setAttribute("width", "512")
+          copy.setAttribute("height", "512")
+
+          return copy.outerHTML
+        })
+        const proof = await newPage({ viewport: { width: 530, height: 530 } })
+        await proof.setContent(
+          `<base href="${new URL("/", player.url()).href}">${markup}`,
+        )
+        await proof.evaluate(decodeAvatarImages)
+        await proof.screenshot({
+          path: `test-results/realistic-detail-${i}.png`,
+        })
+        await proof.close()
       }
 
       await editor

@@ -67,5 +67,6 @@
   "pinDigit": "Dígito {{position}} do PIN",
   "stop": "Parar partida",
   "stopConfirm": "Encerrar esta partida e retirar todos os participantes? Ela não poderá ser retomada. Não será gerado relatório parcial.",
-  "stopped": "Partida encerrada pelo professor."
+  "stopped": "Partida encerrada pelo professor.",
+  "waitingForNextQuestion": "Aguardando a próxima pergunta"
 }

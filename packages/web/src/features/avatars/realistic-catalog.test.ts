@@ -17,6 +17,37 @@ const urls = (value: unknown): string[] => {
 }
 
 test("ships every realistic selection as a local immutable WebP asset", () => {
+  for (const [field, variants] of Object.entries(catalog.face)) {
+    const options = REALISTIC_AVATAR_OPTIONS[field as keyof typeof catalog.face]
+    expect(Object.keys(variants).sort()).toEqual([...options].sort())
+    for (const skins of Object.values(variants)) {
+      expect(Object.keys(skins).sort()).toEqual(
+        [...REALISTIC_AVATAR_OPTIONS.skin].sort(),
+      )
+    }
+  }
+  expect(Object.keys(catalog.shadow).sort()).toEqual(
+    [...REALISTIC_AVATAR_OPTIONS.shadow].sort(),
+  )
+  expect(Object.keys(catalog.lipstick).sort()).toEqual(
+    [...REALISTIC_AVATAR_OPTIONS.mouth].sort(),
+  )
+  for (const colors of Object.values(catalog.lipstick)) {
+    expect(Object.keys(colors).sort()).toEqual(
+      [...REALISTIC_AVATAR_OPTIONS.lipstick].sort(),
+    )
+  }
+  for (const mouth of ["pacifier", "zipper", "gum"] as const) {
+    expect(Object.values(catalog.lipstick[mouth]).flat()).toHaveLength(0)
+  }
+  expect(Object.keys(catalog.hairColors).sort()).toEqual(
+    [...REALISTIC_AVATAR_OPTIONS.hair].sort(),
+  )
+  for (const colors of Object.values(catalog.hairColors)) {
+    expect(Object.keys(colors).sort()).toEqual(
+      [...REALISTIC_AVATAR_OPTIONS.hairColor].sort(),
+    )
+  }
   for (const colors of Object.values(catalog.clothesColors)) {
     expect(Object.keys(colors).sort()).toEqual(
       [...REALISTIC_AVATAR_OPTIONS.clothesColor].sort(),

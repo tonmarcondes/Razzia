@@ -44,12 +44,12 @@ const RealisticAvatar = ({
   const skin = catalog.skin[avatar.skin]
   const clothes = clothesLayer(avatar)
   const layers: Layer[] = [
-    ...catalog.hair[avatar.hair],
+    ...catalog.hairColors[avatar.hair][avatar.hairColor],
     { src: skin.base, order: 0, crop: clothes ? "head" : undefined },
     ...(clothes
       ? [{ src: clothes.src, order: 5, crop: "clothes", y: clothes.y }]
       : []),
-    { src: skin.ears, order: 23 },
+    ...(avatar.ears === "normal" ? [{ src: skin.ears, order: 23 }] : []),
     { src: skin.hands, order: 30, crop: clothes ? "hands" : undefined },
     ...catalog.accessories.glasses[avatar.glasses],
     ...catalog.accessories.headset[avatar.headset],
@@ -58,8 +58,17 @@ const RealisticAvatar = ({
     ...catalog.accessories.badge[avatar.badge],
     ...catalog.hats[avatar.hat],
     ...catalog.hand[avatar.hand],
-    ...catalog.details.detail[avatar.detail],
-    ...catalog.details.mouth[avatar.mouth],
+    ...catalog.details.detail[avatar.detail].map((layer) => ({
+      ...layer,
+      order: layer.order === 22 ? 24 : layer.order,
+    })),
+    ...catalog.face.eyes[avatar.eyes][avatar.skin],
+    ...catalog.face.brows[avatar.brows][avatar.skin],
+    ...catalog.face.nose[avatar.nose][avatar.skin],
+    ...catalog.face.ears[avatar.ears][avatar.skin],
+    ...catalog.face.mouth[avatar.mouth][avatar.skin],
+    ...catalog.lipstick[avatar.mouth][avatar.lipstick],
+    ...catalog.shadow[avatar.shadow],
   ].sort((a, b) => a.order - b.order)
   const logo = getBranding()?.logo
 

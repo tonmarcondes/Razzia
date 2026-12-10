@@ -598,5 +598,2486 @@
         "y": 0
       }
     }
+  },
+  "hairColors": {
+    "bald": {
+      "black": [],
+      "brown": [],
+      "blond": [],
+      "red": [],
+      "grey": [],
+      "neonBlue": [],
+      "pink": [],
+      "green": []
+    },
+    "balding": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/808c7fc9cc49b43d.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/9a52b84dd95b31e7.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f78448c3bca330c7.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/d1943e735e93f6e1.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/22cb39515af8ec29.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/856872aaa9f2c2ec.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/d30a20c5327bcd87.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/0749b924b974b60a.webp",
+          "order": 25
+        }
+      ]
+    },
+    "short": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/76a50d77e8828a22.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/674c4ec661475dc4.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/d6b99d02dfe79d34.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/d52dbfb9f1f7a0c4.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/2cb21de71d92157e.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/fe3319dad146d310.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/01dd51a7b3233733.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/c6f2bf58a1b366c0.webp",
+          "order": 25
+        }
+      ]
+    },
+    "spiky": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/b5148c3a07d7a6e1.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/989a817c83c3df47.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/10bc093ec323b658.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f78151e0a4a1f790.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/65161ef1e0fca128.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/fef1172a7b5ea950.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/8aa4c175e87ff07a.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/906d18f521401168.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/1831a1a62ecbfb7c.webp",
+          "order": 25
+        }
+      ]
+    },
+    "curly": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/080f632faae6ffa3.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/9f5d3893f828079b.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/ee9e86fb1b4ed780.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/3fa127735f85e901.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/a4dcc5bf6c99eda1.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/c715a2fc1f1336e7.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/e533cb8ea9f6322a.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/09e50d7ec3f3ae08.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/23c0a8e039200ac6.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f554cab9fb602108.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/d939c3920f7aa5e9.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/7f96c9d6a2c24d7f.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/18e4d9e8b3027508.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/09b55d7ff604a62a.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/9771f1289e16d5f3.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/a9bedcbfe18f5a36.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/11241a0ecb9ca822.webp",
+          "order": 25
+        }
+      ]
+    },
+    "afro": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/f6fabbe0d0259d8e.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/3649b7f270088b90.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/64e9b03e29325684.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/d9209614253662af.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/80a17d324f9f4330.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/66c110ce22291619.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/d967876ace6c520a.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/2d25188478110200.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/84cd959a84ed99c6.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/3bca3785b0474d1f.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/c9bcbce46a285cd0.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/86c9d9a74b8088ac.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/02d47b422034d64a.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/8b9e8676d5505e24.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/2e6c2ece577d652e.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/494083ef05fcb07f.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/8bcaca15c460150c.webp",
+          "order": 25
+        }
+      ]
+    },
+    "sideFringe": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/4ffa064650030927.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/8c7324e19bc9debc.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/3ceb7fa633d339aa.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/4f233a6708846c91.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/b089d90cb223ac30.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/37740addef7c09bb.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/8f93e4dc71156a52.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/4083783ca483161d.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/80d8340614eeb7a8.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/397bfe8e314e1f2a.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/3aef42924a65cfc6.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/0c3dd57e37655d29.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/376642619afe370e.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/c222119197f9b092.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/a308eb350e6a2512.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/249bde0e998d1ec5.webp",
+          "order": 25
+        }
+      ]
+    },
+    "bun": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/c8c3b7cb582f15f8.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/563db63021a481d2.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/8b6fd3945cba0b59.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/b0881e22dadffc29.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/45346c58b8efeb41.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f12757f722b4b649.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/0745e025491b89fe.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/3c3172bf0310d350.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/0216de542a7c350d.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/da7272db3086ac12.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/0986fd3828127b15.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/b799a882ff03bd47.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/11f6c886d4e9925f.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/31e43cd92898e1ae.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/314ac0dbcd9bbe39.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/4b19836db345af38.webp",
+          "order": 25
+        }
+      ]
+    },
+    "braids": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/6bc0038617eff285.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/9dc3ccff0d431b72.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/8435491aea965fe9.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/9f9c53244f90c34c.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/2b7d9c9e9f6b2035.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/498cbba04db2e161.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/aeb61ac84e7ed969.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/13f16c8dd3c52214.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/33c71475abe2c1c0.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/aef7b8c923eb4f36.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/03a03b63eaf8c846.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f6fd60e02ddd690c.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/0408b95d784db6b9.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/d02d045c001f28c1.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/3cb1bf4957c4bff6.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/131bac3e5070d284.webp",
+          "order": 25
+        }
+      ]
+    },
+    "mohawk": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f5773ef522695714.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/a081f731a6d72ef3.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/6e7f3c6fa0cbd8d8.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/5dbf0b83964b7f48.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/926aabf7be88a343.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/4f2e744aa26233ea.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/e1b862b60107eb44.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/710a99e239124ba4.webp",
+          "order": 25
+        }
+      ]
+    },
+    "bob": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/c4dca2ed76eb7148.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/107b025541224704.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/fc84999461b16346.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/55cb7a296210ef0a.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/c1ab473a181ea9ec.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/f3eab86548c61347.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/494ba8cbea4f54f0.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/bef94f58f9d7c89b.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/bedfd041ef3a6ff3.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/5701a2166949b59a.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/0a050c12721ba300.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/072cdb46e1940f97.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/f4c757bf2dbfb57c.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/1c35db164f45d1d7.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/d906ae090880b562.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+          "order": 24
+        },
+        {
+          "src": "/avatars/realistic-v1/b6da243cd89d7f1c.webp",
+          "order": 25
+        }
+      ]
+    },
+    "long": {
+      "black": [
+        {
+          "src": "/avatars/realistic-v1/70c66b242ae79403.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/2567f4d5d93c9aa6.webp",
+          "order": 25
+        }
+      ],
+      "brown": [
+        {
+          "src": "/avatars/realistic-v1/8a8b4dda2db88572.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/53905838e12018a8.webp",
+          "order": 25
+        }
+      ],
+      "blond": [
+        {
+          "src": "/avatars/realistic-v1/2540386c17f0883c.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/0ca6ae4175b325af.webp",
+          "order": 25
+        }
+      ],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/9aa465e118095909.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/910a8e426e1146d9.webp",
+          "order": 25
+        }
+      ],
+      "grey": [
+        {
+          "src": "/avatars/realistic-v1/cfce4d3195962b45.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/b4df850ad9e14b4a.webp",
+          "order": 25
+        }
+      ],
+      "neonBlue": [
+        {
+          "src": "/avatars/realistic-v1/24fea427426a208c.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/6ff17b6ec9a2ec0b.webp",
+          "order": 25
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/7d867869e100312e.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/5bc46f5c670024d5.webp",
+          "order": 25
+        }
+      ],
+      "green": [
+        {
+          "src": "/avatars/realistic-v1/d143dc192103a504.webp",
+          "order": -5
+        },
+        {
+          "src": "/avatars/realistic-v1/733ee048789cb208.webp",
+          "order": 25
+        }
+      ]
+    }
+  },
+  "face": {
+    "eyes": {
+      "normal": {
+        "light": [],
+        "medium": [],
+        "tan": [],
+        "deep": [],
+        "golden": [],
+        "zombie": [],
+        "sky": [],
+        "purple": [],
+        "robot": []
+      },
+      "surprised": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/9bdb44612a0429b8.webp",
+            "order": 20
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/28da96d3126454dc.webp",
+            "order": 20
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/684146e4264d5958.webp",
+            "order": 20
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/388725953924a496.webp",
+            "order": 20
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/edf3959c8c7df075.webp",
+            "order": 20
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/f67b6006314b9e0a.webp",
+            "order": 20
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/ae97a587f553709f.webp",
+            "order": 20
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/bdd4a67bca9ab962.webp",
+            "order": 20
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/e6e35449605aca25.webp",
+            "order": 20
+          }
+        ]
+      },
+      "wink": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/10afed199ab65fac.webp",
+            "order": 20
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/a06d684a41adc5f0.webp",
+            "order": 20
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/6c5199e1c5f11e6c.webp",
+            "order": 20
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/e80b9d9ed195c093.webp",
+            "order": 20
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/d9118e06265b7ac2.webp",
+            "order": 20
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/dd30f65b71ef394b.webp",
+            "order": 20
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/e64c60ed9c2413f8.webp",
+            "order": 20
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/5cd7c8e99db56021.webp",
+            "order": 20
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/9e27374e35e47b5f.webp",
+            "order": 20
+          }
+        ]
+      },
+      "confused": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/ba8930a61a74e819.webp",
+            "order": 20
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/9a0b715de147ecce.webp",
+            "order": 20
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/bf5820b10d46fbf3.webp",
+            "order": 20
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/ecac96eda7a6ae7f.webp",
+            "order": 20
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/2e61d316d3388f1e.webp",
+            "order": 20
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/0ebe28661d8174a8.webp",
+            "order": 20
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/872161d131430a93.webp",
+            "order": 20
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/b33288a757ccd6cb.webp",
+            "order": 20
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/785226390d34b7c7.webp",
+            "order": 20
+          }
+        ]
+      },
+      "hearts": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/c6f5e6473e412d77.webp",
+            "order": 20
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/2e7d8528727e7018.webp",
+            "order": 20
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/62786db00c23e40d.webp",
+            "order": 20
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/d1fc779eaf02fd82.webp",
+            "order": 20
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/ecddb2710912a5da.webp",
+            "order": 20
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/5275fb85b5764a28.webp",
+            "order": 20
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/274b1565ad82e3e5.webp",
+            "order": 20
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/3dac0af6acd87592.webp",
+            "order": 20
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/923b62f52a7b08fa.webp",
+            "order": 20
+          }
+        ]
+      },
+      "sleepy": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/79990ad523660220.webp",
+            "order": 20
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/b62103db4cd0d226.webp",
+            "order": 20
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/c06c6f48d0e010f6.webp",
+            "order": 20
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/f6092632159e1dd6.webp",
+            "order": 20
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/ad883d066af23f04.webp",
+            "order": 20
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/d69a99bb56a92562.webp",
+            "order": 20
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/62a040f11ead3ca5.webp",
+            "order": 20
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/e86f4def5fa17218.webp",
+            "order": 20
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/574523b08c7d0ad7.webp",
+            "order": 20
+          }
+        ]
+      }
+    },
+    "brows": {
+      "fine": {
+        "light": [],
+        "medium": [],
+        "tan": [],
+        "deep": [],
+        "golden": [],
+        "zombie": [],
+        "sky": [],
+        "purple": [],
+        "robot": []
+      },
+      "thick": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/83be2aa6f030a0d5.webp",
+            "order": 21
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/86dfac2af29a9ec1.webp",
+            "order": 21
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/b191d5418dac184d.webp",
+            "order": 21
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/3a376994eb40e2c7.webp",
+            "order": 21
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/e314543b5db7fbe9.webp",
+            "order": 21
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/72715479f3bfd8bb.webp",
+            "order": 21
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/6f1bbdd61df8d182.webp",
+            "order": 21
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/f87e11cf6f66326e.webp",
+            "order": 21
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/4a2e8d2649103867.webp",
+            "order": 21
+          }
+        ]
+      },
+      "angry": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/6e2d2281351ce6b0.webp",
+            "order": 21
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/def65542c111a88b.webp",
+            "order": 21
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/975f524e0fedb8cd.webp",
+            "order": 21
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/2b2704a988b35957.webp",
+            "order": 21
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/abe7158453a86e60.webp",
+            "order": 21
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/ef8fffd8e951225e.webp",
+            "order": 21
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/cb08bf92c143ee3e.webp",
+            "order": 21
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/7628a3b1b10a725e.webp",
+            "order": 21
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/69547b3dbffa85d6.webp",
+            "order": 21
+          }
+        ]
+      },
+      "unibrow": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/465310ec5a7177ed.webp",
+            "order": 21
+          }
+        ]
+      },
+      "slit": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/0933bae5a39e7a8a.webp",
+            "order": 21
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/2227a6e429807958.webp",
+            "order": 21
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/9aaab5221ebbeb5d.webp",
+            "order": 21
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/e2f872649f38129f.webp",
+            "order": 21
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/68c191a91f0c0da5.webp",
+            "order": 21
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/6623db0db2b52b3d.webp",
+            "order": 21
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/fe557fd84319c53d.webp",
+            "order": 21
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/79fca7123d059827.webp",
+            "order": 21
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/3ef1cf54d12f5048.webp",
+            "order": 21
+          }
+        ]
+      }
+    },
+    "nose": {
+      "normal": {
+        "light": [],
+        "medium": [],
+        "tan": [],
+        "deep": [],
+        "golden": [],
+        "zombie": [],
+        "sky": [],
+        "purple": [],
+        "robot": []
+      },
+      "large": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/2696dd75f694a1c2.webp",
+            "order": 22
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/403ed576ac9ec472.webp",
+            "order": 22
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/eb9a74ac7d901168.webp",
+            "order": 22
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/876da5213fa1e836.webp",
+            "order": 22
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/4dfb7f0521f3b6cd.webp",
+            "order": 22
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/059aa0aaa3725598.webp",
+            "order": 22
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/317766284b9ce228.webp",
+            "order": 22
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/a008b6920b164a56.webp",
+            "order": 22
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/21c9f64b548c44a9.webp",
+            "order": 22
+          }
+        ]
+      }
+    },
+    "ears": {
+      "normal": {
+        "light": [],
+        "medium": [],
+        "tan": [],
+        "deep": [],
+        "golden": [],
+        "zombie": [],
+        "sky": [],
+        "purple": [],
+        "robot": []
+      },
+      "large": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/b8b074caec924cd1.webp",
+            "order": 23
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/4c1c23e42f274262.webp",
+            "order": 23
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/3fc6205e1314eb3b.webp",
+            "order": 23
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/9303f630276e152c.webp",
+            "order": 23
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/6a54b9a9fe72e048.webp",
+            "order": 23
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/dcf6011915f8fd50.webp",
+            "order": 23
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/5c52ccc6afa08161.webp",
+            "order": 23
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/980adb3471c2ccdd.webp",
+            "order": 23
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/7703e818977a2bec.webp",
+            "order": 23
+          }
+        ]
+      }
+    },
+    "mouth": {
+      "smile": {
+        "light": [],
+        "medium": [],
+        "tan": [],
+        "deep": [],
+        "golden": [],
+        "zombie": [],
+        "sky": [],
+        "purple": [],
+        "robot": []
+      },
+      "surprised": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/406238524967fc5a.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/d550d489a7b8fa3a.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/00fcb6211a620f25.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/2536430ea57e0c61.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/cde26c1c3738a621.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/48dfe2c4fe9954de.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/89a7aef20e7c12d7.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/5e67e86ca7778d99.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/6a7c3b8a4324515d.webp",
+            "order": 26
+          }
+        ]
+      },
+      "smirk": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/3af5fbd8199cd382.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/1ee9b110acf1aee2.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/b22c4c656562cf38.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/759aeacd8faaa91b.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/a3a3f6d33316d40a.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/8d1891623ebab889.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/e4e5872328fe077f.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/91be0329baaa9cb0.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/8e3130477e93d4e7.webp",
+            "order": 26
+          }
+        ]
+      },
+      "yawn": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/33b01d8ee1ac5f46.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/8a5e20518cd47e19.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/b858e858f5033207.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/a3456b1b986e5ca2.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/2a8b0ba3150ff37f.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/58789e45773a3d03.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/2b51d0672015ecc2.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/b6c521ecb9e2e567.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/3f7dbdc5e1becc55.webp",
+            "order": 26
+          }
+        ]
+      },
+      "tongue": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/3f44e8c057e40a85.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/0a7a2ac9c8e25eda.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/cd09546db6d068e0.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/deb390f145f8acf5.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/af49ad4ba8b92c2f.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/8a428e1523062c22.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/b5e5464274f2e24d.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/2d1ff1291856c4c5.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/6dff46020bfb573e.webp",
+            "order": 26
+          }
+        ]
+      },
+      "missingTooth": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/470c748e5858de87.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/ea4ce494fe3ef18c.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/f7c02a9a39838959.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/4db10ac72bb7eea1.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/361e8d70687d370a.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/678e8a3694f7a991.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/1949160725737ef7.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/c27ef81f56e2d11e.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/9891e4dc9a4b99a8.webp",
+            "order": 26
+          }
+        ]
+      },
+      "dirtyTooth": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/bef20177487c697c.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/edbe8c671fe41dcf.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/67a11ac97557860c.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/4d2f6b11e3b8da79.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/3c4758ba951f899b.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/ea7bfa3ea218e96d.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/7cb43534a07f8d05.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/76f3f349843551be.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/c84163feb5d51cde.webp",
+            "order": 26
+          }
+        ]
+      },
+      "pacifier": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+            "order": 26
+          }
+        ]
+      },
+      "zipper": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+            "order": 26
+          }
+        ]
+      },
+      "gum": {
+        "light": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "medium": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "tan": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "deep": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "golden": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "zombie": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "sky": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "purple": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ],
+        "robot": [
+          {
+            "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+            "order": 26
+          }
+        ]
+      }
+    }
+  },
+  "lipstick": {
+    "smile": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/98f2b6868e07f15f.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/c7ab34b2573d9e48.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/031e532fc688e5bd.webp",
+          "order": 27
+        }
+      ]
+    },
+    "smirk": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/73a317d2d1fa0563.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/626062dd3d0ce86c.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/99beff724475fcea.webp",
+          "order": 27
+        }
+      ]
+    },
+    "missingTooth": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/c26f69ee3d008114.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/55b6797436d4ade0.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/4a2e1a591337377f.webp",
+          "order": 27
+        }
+      ]
+    },
+    "dirtyTooth": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/abe6201d8ebbe71f.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/248f73d3b6b0baa1.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/a97f6d1c3a9f4718.webp",
+          "order": 27
+        }
+      ]
+    },
+    "yawn": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/60c40385f3dc479d.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/d54c8e30d32080ff.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/3df7f8249f445fc6.webp",
+          "order": 27
+        }
+      ]
+    },
+    "surprised": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/92a378f6c474c1a4.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/e254a41720f8e2f6.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/27aa78b59d43d06d.webp",
+          "order": 27
+        }
+      ]
+    },
+    "tongue": {
+      "none": [],
+      "red": [
+        {
+          "src": "/avatars/realistic-v1/3451c516adc276d3.webp",
+          "order": 27
+        }
+      ],
+      "pink": [
+        {
+          "src": "/avatars/realistic-v1/9057b16395c3cbd9.webp",
+          "order": 27
+        }
+      ],
+      "purple": [
+        {
+          "src": "/avatars/realistic-v1/6a92f41db8ce04d0.webp",
+          "order": 27
+        }
+      ]
+    },
+    "pacifier": {
+      "none": [],
+      "red": [],
+      "pink": [],
+      "purple": []
+    },
+    "zipper": {
+      "none": [],
+      "red": [],
+      "pink": [],
+      "purple": []
+    },
+    "gum": {
+      "none": [],
+      "red": [],
+      "pink": [],
+      "purple": []
+    }
+  },
+  "shadow": {
+    "none": [],
+    "blue": [
+      {
+        "src": "/avatars/realistic-v1/17552f525ab8c1ee.webp",
+        "order": 22
+      }
+    ],
+    "pink": [
+      {
+        "src": "/avatars/realistic-v1/c785734eb002fbc2.webp",
+        "order": 22
+      }
+    ],
+    "purple": [
+      {
+        "src": "/avatars/realistic-v1/5821becd2c058777.webp",
+        "order": 22
+      }
+    ]
   }
 }

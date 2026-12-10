@@ -1,6 +1,7 @@
 import fs from "fs"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { Question, Quizz } from "@razzia/common/types/game"
+import { randomAvatar } from "@razzia/common/avatar"
 import {
   EVENTS,
   NO_TIME_LIMIT,
@@ -73,6 +74,59 @@ afterEach(() => {
 })
 
 describe("joining a game", () => {
+  it.each([false, true])(
+    "synchronizes a delayed avatar join with the current question (generated names: %s)",
+    async (generatedUsernames) => {
+      const { game, createSocket, start, lastStatus, lastEvent, sockets } =
+        setup(createQuizz([createQuestion({ time: NO_TIME_LIMIT })]))
+      game.updateSettings({
+        generatedUsernames,
+        avatars: { enabled: true, seconds: 180 },
+      })
+      await start()
+      const late = createSocket("late-avatar")
+      const avatar = randomAvatar()
+      expect(game.join(late, "Late student", avatar)).toBeNull()
+      expect(lastStatus(late.id)).toEqual(lastStatus(game.gameId))
+      expect(lastEvent(late.id, EVENTS.GAME.UPDATE_QUESTION)?.data).toEqual({
+        current: 1,
+        total: 1,
+      })
+      expect(game.players.find((p) => p.id === late.id)?.avatar).toEqual(avatar)
+      game.selectAnswer(late, [0])
+      for (const socket of sockets) {
+        game.selectAnswer(socket, [0])
+      }
+      await vi.advanceTimersByTimeAsync(TICK_MS)
+      expect(lastStatus(MANAGER)?.name).toBe(STATUS.SHOW_RESPONSES)
+      expect(
+        game.players.find((p) => p.id === late.id)?.points,
+      ).toBeGreaterThan(0)
+    },
+  )
+
+  it("keeps a delayed player waiting when the question is already closed", async () => {
+    const { game, createSocket, start, lastStatus, sockets } = setup(
+      createQuizz([createQuestion({ time: NO_TIME_LIMIT }), createQuestion()]),
+    )
+    await start()
+    sockets.forEach((socket) => {
+      game.selectAnswer(socket, [0])
+    })
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(lastStatus(MANAGER)?.name).toBe(STATUS.SHOW_RESPONSES)
+    const late = createSocket("late-after-reveal")
+    expect(game.join(late, "Late student")).toBeNull()
+    expect(lastStatus(late.id)).toMatchObject({
+      name: STATUS.WAIT,
+      data: { text: "game:waitingForNextQuestion" },
+    })
+    game.advance()
+    game.advance()
+    await vi.advanceTimersByTimeAsync(NEXT_QUESTION_DELAY_MS + 3000)
+    expect(lastStatus(game.gameId)?.name).toBe(STATUS.SELECT_ANSWER)
+  })
+
   it("requires a username unless usernames are generated", () => {
     const { game, createSocket } = setup(createQuizz([createQuestion()]), [])
 

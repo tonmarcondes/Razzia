@@ -70,5 +70,6 @@
   "pinDigit": "PIN digit {{position}}",
   "stop": "Stop game",
   "stopConfirm": "End this game and remove all participants? It cannot be resumed. No partial report will be generated.",
-  "stopped": "The host ended the game."
+  "stopped": "The host ended the game.",
+  "waitingForNextQuestion": "Waiting for the next question"
 }

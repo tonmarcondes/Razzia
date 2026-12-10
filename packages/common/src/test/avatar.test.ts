@@ -69,6 +69,10 @@ test("keeps unversioned historical avatars and selects supported realistic defau
       .success,
   ).toBe(false)
   expect(
-    isRealisticAvatar({ ...toRealisticAvatar(classic), eyes: "sleepy" }),
+    isRealisticAvatar({
+      ...toRealisticAvatar(classic),
+      hair: "bun",
+      hat: "pilot",
+    }),
   ).toBe(false)
 })
