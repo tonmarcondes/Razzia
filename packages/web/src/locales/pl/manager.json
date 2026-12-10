@@ -123,7 +123,8 @@
       "lengths": "Text is preserved in full in Razzia, but exceeds the official Kahoot template limits and blocks export to that template.",
       "fileSize": "The spreadsheet exceeds the 1 MiB file limit.",
       "fileFormat": "A single question worksheet was not found in a supported template. Use a question template, not a game report.",
-      "fileRead": "This file could not be read as a valid XLSX spreadsheet. Check that it is not damaged or password-protected."
+      "fileRead": "This file could not be read as a valid XLSX spreadsheet. Check that it is not damaged or password-protected.",
+      "cooldown": "Reading time must be a whole number of at least 3 seconds, with no upper limit."
     },
     "summary": "{{subject}} — {{count}} questions",
     "general": "General",
