@@ -12,6 +12,16 @@ const podiumRevealed = (nodes: Array<HTMLElement | SVGElement>) =>
       getComputedStyle(node.parentElement).opacity === "1",
   )
 
+const revealAnimationsComplete = () =>
+  document
+    .getAnimations()
+    .every(
+      (animation) =>
+        !(animation instanceof CSSAnimation) ||
+        animation.animationName !== "spotlightAnim" ||
+        animation.playState === "finished",
+    )
+
 test("customizes realistic avatars for six mobile students and retains their selections", async ({
   page: manager,
   newPage,
@@ -131,6 +141,7 @@ test("customizes realistic avatars for six mobile students and retains their sel
       ),
     )
   })
+  await expect(manager.getByText("6", { exact: true })).toBeVisible()
   await manager.screenshot({
     path: "test-results/realistic-six-player-lobby.png",
     fullPage: true,
@@ -144,6 +155,7 @@ test("customizes realistic avatars for six mobile students and retains their sel
   await Promise.all(
     [0, 1, 2].map((i) => expect(avatars.nth(i)).toBeInViewport()),
   )
+  await expect.poll(() => manager.evaluate(revealAnimationsComplete)).toBe(true)
   await manager.screenshot({
     path: "test-results/realistic-podium.png",
     fullPage: true,

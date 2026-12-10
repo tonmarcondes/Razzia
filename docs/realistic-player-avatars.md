@@ -21,3 +21,5 @@ Artwork was developed with Muse and the integrated image editor, then checked lo
 ## Validation
 
 Shared tests cover strict style parsing, historical payloads, supported random defaults and hat/hair rules. Browser coverage exercises six independent mobile participants, draft reload, host lobby, podium and retained report selections. Existing classic-avatar, deadline, disabled-mode and account-isolation scenarios remain required. Asset and visual checks complement functional tests; a passing protocol test alone does not establish visual fidelity.
+
+A bounded server contract test reserves and finalizes signed realistic avatar choices for ten synthetic classes of thirty players, checks class isolation and retains all 300 selections in game records. It uses in-process HTTP and fake socket transports: it is functional capacity coverage, not a benchmark of 300 phones or production network throughput.
