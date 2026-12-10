@@ -85,6 +85,38 @@ export const localResources = {
       revision: Number(row.current_revision),
     }
   },
+  quizInformation(claims: SessionClaims, id: string) {
+    const user = this.principal(claims)
+    const row = getAccounts()
+      .db.prepare(
+        "SELECT q.created_at,q.visibility,u.display_name FROM quizzes q JOIN quiz_revisions r ON r.quiz_id=q.id AND r.revision=1 JOIN users u ON u.id=r.author_id WHERE q.id=? AND q.archived_at IS NULL AND (?='admin' OR q.visibility='library')",
+      )
+      .get(id, user.role)
+
+    if (!row) {
+      throw notFound("errors:quizz.notFound")
+    }
+
+    const usage = getAccounts()
+      .db.prepare(
+        "SELECT COUNT(*) AS count FROM game_runs g WHERE g.source_quiz_id=? AND (EXISTS (SELECT 1 FROM audit_events a WHERE a.resource_id=g.id AND a.action='game.start') OR EXISTS (SELECT 1 FROM results r WHERE r.game_run_id=g.id))",
+      )
+      .get(id)
+
+    return {
+      creator: String(row.display_name),
+      createdAt: String(row.created_at),
+      gamesPlayed: Number(usage?.count ?? 0),
+    }
+  },
+  markRunStarted(id: string) {
+    const a = getAccounts()
+    a.db
+      .prepare(
+        "INSERT INTO audit_events (actor_id,action,resource_id,created_at) SELECT host_user_id,'game.start',id,? FROM game_runs g WHERE id=? AND NOT EXISTS (SELECT 1 FROM audit_events a WHERE a.resource_id=g.id AND a.action='game.start')",
+      )
+      .run(new Date().toISOString(), id)
+  },
   requireQuizEditor(claims: SessionClaims, id: string) {
     const user = this.principal(claims)
     const row = getAccounts()

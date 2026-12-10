@@ -549,6 +549,61 @@ describe("teacher resource isolation", () => {
     })
     expect(result.questions[0].playerAnswers[0].answerIds).toEqual([1.5])
   })
+  it("restricts quiz information and counts actual runs rather than lobbies or edits", async () => {
+    const claims = await verifyToken(teacherA)
+    const saved = localResources.saveQuiz(
+      claims,
+      createQuizz([createQuestion()]),
+    )
+    expect(
+      (await request(`quizz/${saved.id}/information`, { token: teacherA }))
+        .status,
+    ).toBe(404)
+    expect(
+      (await request(`quizz/${saved.id}/information`, { token: teacherB }))
+        .status,
+    ).toBe(404)
+    const initial = await request(`quizz/${saved.id}/information`)
+    expect(initial.headers.get("Cache-Control")).toContain("no-store")
+    expect(await initial.json()).toMatchObject({
+      creator: "teacher-a",
+      gamesPlayed: 0,
+    })
+    const created = await request("games", {
+      method: "POST",
+      token: teacherA,
+      body: { quizzId: saved.id },
+    })
+    const { gameId } = (await created.json()) as { gameId: string }
+    expect(
+      localResources.quizInformation(await verifyToken(admin), saved.id)
+        .gamesPlayed,
+    ).toBe(0)
+    localResources.markRunStarted(gameId)
+    localResources.markRunStarted(gameId)
+    localResources.saveQuiz(claims, createQuizz([createQuestion()]), saved.id)
+    localResources.setVisibility(claims, saved.id, "public")
+    const shared = await request(`quizz/${saved.id}/information`, {
+      token: teacherB,
+    })
+    expect(await shared.json()).toMatchObject({
+      creator: "teacher-a",
+      gamesPlayed: 1,
+    })
+    localResources.setVisibility(claims, saved.id, "private")
+    expect(
+      (await request(`quizz/${saved.id}/information`, { token: teacherB }))
+        .status,
+    ).toBe(404)
+    expect(
+      localResources.quizInformation(await verifyToken(admin), saved.id)
+        .gamesPlayed,
+    ).toBe(1)
+    localResources.deleteQuiz(claims, saved.id)
+    expect((await request(`quizz/${saved.id}/information`)).status).toBe(404)
+    Registry.getInstance().removeGame(gameId)
+  })
+
   it("restricts live observation to administrators without joining, controlling or broadcasting", async () => {
     const saved = localResources.saveQuiz(
       await verifyToken(teacherA),

@@ -262,6 +262,30 @@ test("administers teachers, isolates two simultaneous classes and revokes a live
       .click()
     const shared = hostB.getByText("Class A", { exact: true }).locator("..")
     await expect(shared.getByText(tr("manager:library.readOnly"))).toBeVisible()
+    await shared
+      .getByRole("button", {
+        name: t("manager:quizInformation.open", {
+          lng: "pt",
+          subject: "Class A",
+        }),
+        exact: true,
+      })
+      .click()
+    const info = hostB.getByRole("dialog", {
+      name: tr("manager:quizInformation.title"),
+    })
+    await expect(info.getByText("Professor A", { exact: true })).toBeVisible()
+    await expect(
+      info.getByText(
+        t("manager:quizInformation.games", { lng: "pt", count: 0 }),
+        { exact: true },
+      ),
+    ).toBeVisible()
+    await hostB.screenshot({ path: "test-results/quiz-information.png" })
+    await info
+      .getByRole("button", { name: tr("common:close"), exact: true })
+      .click()
+    expect((await api(hostA, `quizz/${qb}/information`)).status).toBe(404)
     await expect(
       shared.getByRole("button", {
         name: tr("manager:quizz.edit"),
@@ -406,6 +430,9 @@ test("administers teachers, isolates two simultaneous classes and revokes a live
     await expect(
       hostB.getByRole("button", { name: tr("common:exit"), exact: true }),
     ).toBeVisible()
+    const infoAfter = await api(admin, `quizz/${qa}/information`)
+    expect(infoAfter.status).toBe(200)
+    expect(infoAfter.body?.gamesPlayed).toBe(1)
     const reportsA = await api(hostA, "results"),
       reportsB = await api(hostB, "results")
     expect(reportsA.body?.results).toEqual(

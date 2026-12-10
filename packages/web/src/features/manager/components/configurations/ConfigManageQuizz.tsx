@@ -9,6 +9,7 @@ import AlertDialog from "@razzia/web/components/AlertDialog"
 import Button from "@razzia/web/components/Button"
 import { SkeletonRows } from "@razzia/web/components/Skeleton"
 import { accountQuery } from "@razzia/web/features/manager/accounts"
+import QuizInformation from "@razzia/web/features/manager/components/configurations/QuizInformation"
 import SpreadsheetReview, {
   type Review,
 } from "@razzia/web/features/manager/components/configurations/SpreadsheetReview"
@@ -300,6 +301,9 @@ const ConfigManageQuizz = () => {
           >
             <p className="truncate font-medium text-foreground">{q.subject}</p>
             <div className="flex flex-wrap items-center justify-end gap-1">
+              {(me?.user?.role === "admin" || q.visibility === "public") && (
+                <QuizInformation id={q.id} subject={q.subject} />
+              )}
               {me?.user &&
                 (q.canEdit ? (
                   <label className="mr-auto text-sm">

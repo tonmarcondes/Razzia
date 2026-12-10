@@ -120,7 +120,17 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
   )
 
   socket.on(EVENTS.MANAGER.START_GAME, ({ gameId }) =>
-    withManagerGame(gameId, socket, (game) => game.start(socket)),
+    withManagerGame(gameId, socket, (game) => {
+      if (
+        authMode === "local" &&
+        !game.started &&
+        game.players.some((player) => player.connected)
+      ) {
+        localResources.markRunStarted(game.gameId)
+      }
+
+      return game.start(socket)
+    }),
   )
 
   socket.on(EVENTS.PLAYER.SELECTED_ANSWER, ({ gameId, data }) =>

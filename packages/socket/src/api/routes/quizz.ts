@@ -31,6 +31,17 @@ const routes = apiFactory
           : getQuizzMeta(),
     }),
   )
+  .get("/:id/information", (c) => {
+    c.header("Cache-Control", "private, no-store")
+
+    if (authMode !== "local") {
+      return c.json({ error: "errors:api.notFound" }, 404)
+    }
+
+    return c.json(
+      localResources.quizInformation(c.get("claims"), c.req.param("id")),
+    )
+  })
   .get("/:id", (c) =>
     c.json(
       authMode === "local"
