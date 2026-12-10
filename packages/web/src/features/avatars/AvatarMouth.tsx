@@ -32,11 +32,27 @@ const AvatarMouth = ({ avatar: a }: { avatar: Avatar }) => {
     <>
       <g fill={a.lipstick === "none" ? "#713d44" : colors[a.lipstick]}>
         {a.mouth === "smile" ? (
-          <path d="M25 43h3v2h8v-2h3v4H25z" />
+          <path
+            d="M25 43q7 8 14 0"
+            fill="none"
+            stroke={a.lipstick === "none" ? "#713d44" : colors[a.lipstick]}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         ) : (
           (() => {
             if (a.mouth === "smirk") {
-              return <path d="M29 44h10v-3h2v5H29z" />
+              return (
+                <path
+                  d="M29 45q8 2 11-4"
+                  fill="none"
+                  stroke={
+                    a.lipstick === "none" ? "#713d44" : colors[a.lipstick]
+                  }
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              )
             }
 
             if (a.mouth === "yawn" || a.mouth === "surprised") {
@@ -46,6 +62,7 @@ const AvatarMouth = ({ avatar: a }: { avatar: Avatar }) => {
                   y="41"
                   width="8"
                   height={a.mouth === "yawn" ? 9 : 7}
+                  rx="4"
                 />
               )
             }
@@ -71,7 +88,7 @@ const AvatarMouth = ({ avatar: a }: { avatar: Avatar }) => {
       )}
       {a.mouth === "gum" && (
         <>
-          <rect x="28" y="40" width="16" height="14" fill="#f19ecb" />
+          <ellipse cx="36" cy="47" rx="8" ry="7" fill="#f19ecb" />
           <path d="M30 42h4v2h-4z" fill="#ffd7ed" />
         </>
       )}

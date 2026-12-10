@@ -35,11 +35,11 @@ const AvatarView = ({
     <svg
       viewBox="0 0 64 80"
       xmlns="http://www.w3.org/2000/svg"
-      shapeRendering="crispEdges"
+      data-avatar-style="building-toy"
       role="img"
       aria-label={label}
       className={className}
-      style={{ imageRendering: "pixelated" }}
+      strokeLinejoin="round"
     >
       <rect x="2" y="2" width="60" height="76" rx="5" fill="#293b59" />
       <path
@@ -54,7 +54,22 @@ const AvatarView = ({
           fill={hair}
         />
       )}
-      <path d="M9 59h8v-5h30v5h8v20H9z" fill={shirt} />
+      <path d="M18 55h28l7 24H11z" fill={shirt} />
+      <path
+        d="M18 56q-10-2-12 9l-2 9 7 2 4-15m31-5q10-2 12 9l2 9-7 2-4-15"
+        fill={shirt}
+        stroke="#000"
+        strokeOpacity=".12"
+      />
+      <path
+        d="M9 70a5 5 0 1 0 3 9l-2-3a2 2 0 1 1-1-3zm46 0a5 5 0 1 1-3 9l2-3a2 2 0 1 0 1-3z"
+        fill={skin}
+      />
+      <path
+        d="m18 56-5 21h4l5-21zm24 0 5 21h4l-5-21z"
+        fill="#fff"
+        opacity=".12"
+      />
       <path d="M25 48h14v14H25z" fill={skin} />
       <path d="M25 48h14v7H25z" fill="#000" opacity=".12" />
       {a.clothes === "plaid" && (
@@ -111,8 +126,19 @@ const AvatarView = ({
         }
         fill={skin}
       />
-      <path d="M16 16h32v31h-4v5H20v-5h-4z" fill={skin} />
-      <path d="M16 18h4v26h-4zm28 0h4v26h-4z" fill="#000" opacity=".06" />
+      <rect x="25" y="9" width="14" height="10" rx="3" fill={skin} />
+      <ellipse cx="32" cy="10" rx="6" ry="2" fill="#fff" opacity=".25" />
+      <rect x="16" y="15" width="32" height="37" rx="8" fill={skin} />
+      <path
+        d="M20 18q-3 0-3 7v18q0 7 6 8h4q-7-2-7-9z"
+        fill="#000"
+        opacity=".1"
+      />
+      <path
+        d="M41 18q5 1 5 7v17q0 5-3 7V25q0-4-2-7z"
+        fill="#fff"
+        opacity=".24"
+      />
       {a.detail === "acne" && (
         <path
           d="M22 21h2v2h-2zm13 2h2v2h-2zM19 38h2v2h-2zm22 2h2v2h-2z"
@@ -181,49 +207,33 @@ const AvatarView = ({
 
         return (
           <>
-            <rect
-              x="21"
-              y="30"
-              width="8"
-              height={a.eyes === "surprised" ? 8 : 5}
-              fill="#fff"
+            <ellipse
+              cx="25"
+              cy="33"
+              rx="2.5"
+              ry={a.eyes === "surprised" ? 4 : 3}
+              fill="#302737"
             />
+            <circle cx="24.3" cy="31.8" r=".7" fill="#fff" />
             {a.eyes === "wink" ? (
-              <path d="m35 32 7-2v2l-7 2z" fill="#302737" />
+              <path
+                d="m35 33 6-2"
+                fill="none"
+                stroke="#302737"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
             ) : (
-              <rect
-                x="35"
-                y="30"
-                width="8"
-                height={(() => {
-                  if (a.eyes === "surprised") {
-                    return 8
-                  }
-
-                  if (a.eyes === "confused") {
-                    return 3
-                  }
-
-                  return 5
-                })()}
-                fill="#fff"
-              />
-            )}
-            <rect
-              x="25"
-              y="31"
-              width="3"
-              height={a.eyes === "surprised" ? 6 : 4}
-              fill="#33334d"
-            />
-            {a.eyes !== "wink" && (
-              <rect
-                x="36"
-                y="31"
-                width="3"
-                height={a.eyes === "surprised" ? 6 : 3}
-                fill="#33334d"
-              />
+              <>
+                <ellipse
+                  cx="39"
+                  cy="33"
+                  rx="2.5"
+                  ry={a.eyes === "confused" ? 1.5 : 3}
+                  fill="#302737"
+                />
+                <circle cx="38.3" cy="31.8" r=".7" fill="#fff" />
+              </>
             )}
           </>
         )
