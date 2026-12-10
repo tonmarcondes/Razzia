@@ -113,6 +113,7 @@ export const AVATAR_OPTIONS = {
 
 export const avatarSchema = z
   .object({
+    style: z.enum(["building-toy", "realistic"]).optional(),
     skin: z.enum(AVATAR_OPTIONS.skin),
     detail: z.enum(AVATAR_OPTIONS.detail),
     nose: z.enum(AVATAR_OPTIONS.nose).default("normal"),
@@ -138,7 +139,11 @@ export const avatarSchema = z
 
 export type Avatar = z.infer<typeof avatarSchema>
 
-export const randomAvatar = (): Avatar => {
+export const randomAvatar = (style: Avatar["style"] = "realistic"): Avatar => {
+  if (style === "realistic") {
+    return randomRealisticAvatar()
+  }
+
   const pick = <T>(items: readonly T[]): T =>
     items[Math.floor(Math.random() * items.length)]
 
@@ -165,3 +170,91 @@ export const randomAvatar = (): Avatar => {
     earrings: pick(AVATAR_OPTIONS.earrings),
   }
 }
+
+// New artwork is released only for options with validated independent layers.
+// Historical building-toy selections retain the complete original catalog.
+export const REALISTIC_AVATAR_OPTIONS = {
+  skin: AVATAR_OPTIONS.skin,
+  detail: AVATAR_OPTIONS.detail,
+  nose: ["normal"],
+  brows: ["fine"],
+  eyes: ["normal"],
+  glasses: AVATAR_OPTIONS.glasses,
+  shadow: ["none"],
+  mouth: ["smile", "pacifier", "zipper", "gum"],
+  lipstick: ["none"],
+  hair: AVATAR_OPTIONS.hair,
+  hairColor: ["brown"],
+  clothes: AVATAR_OPTIONS.clothes,
+  clothesColor: ["green"],
+  badge: AVATAR_OPTIONS.badge,
+  hat: AVATAR_OPTIONS.hat,
+  headset: AVATAR_OPTIONS.headset,
+  hand: AVATAR_OPTIONS.hand,
+  neck: AVATAR_OPTIONS.neck,
+  ears: ["normal"],
+  earrings: AVATAR_OPTIONS.earrings,
+} as const satisfies {
+  [K in keyof typeof AVATAR_OPTIONS]: ReadonlyArray<Avatar[K]>
+}
+
+export type RealisticAvatarModel = {
+  [
+    K in keyof typeof REALISTIC_AVATAR_OPTIONS
+  ]: (typeof REALISTIC_AVATAR_OPTIONS)[K][number]
+} & { style: "realistic" }
+
+export const isRealisticAvatar = (
+  avatar: Avatar,
+): avatar is RealisticAvatarModel =>
+  avatar.style === "realistic" &&
+  realisticHairSupportsHat(avatar.hair, avatar.hat) &&
+  Object.entries(REALISTIC_AVATAR_OPTIONS).every(([key, options]) =>
+    (options as readonly string[]).includes(
+      avatar[key as keyof typeof AVATAR_OPTIONS],
+    ),
+  )
+
+export const randomRealisticAvatar = (): Avatar => {
+  const selection = Object.fromEntries(
+    Object.entries(REALISTIC_AVATAR_OPTIONS).map(([key, options]) => [
+      key,
+      options[Math.floor(Math.random() * options.length)],
+    ]),
+  )
+
+  return normalizeRealisticHat(
+    avatarSchema.parse({ ...selection, style: "realistic" }),
+  )
+}
+
+export const toRealisticAvatar = (avatar: Avatar): Avatar => {
+  const selection = Object.fromEntries(
+    Object.entries(REALISTIC_AVATAR_OPTIONS).map(([key, options]) => {
+      const value = avatar[key as keyof typeof AVATAR_OPTIONS]
+
+      return [
+        key,
+        (options as readonly string[]).includes(value) ? value : options[0],
+      ]
+    }),
+  )
+
+  return normalizeRealisticHat(
+    avatarSchema.parse({ ...selection, style: "realistic" }),
+  )
+}
+
+export const realisticHairSupportsHat = (
+  hair: Avatar["hair"],
+  hat: Avatar["hat"],
+): boolean =>
+  hat === "none" ||
+  hair === "bald" ||
+  hair === "short" ||
+  (hair === "long" && !["balaclava", "crown", "nurse"].includes(hat))
+
+const normalizeRealisticHat = (avatar: Avatar): Avatar =>
+  realisticHairSupportsHat(avatar.hair, avatar.hat)
+    ? avatar
+    : { ...avatar, hair: "bald" }

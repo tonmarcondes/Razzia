@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import {
   AVATAR_OPTIONS,
+  REALISTIC_AVATAR_OPTIONS,
+  toRealisticAvatar,
+  realisticHairSupportsHat,
   avatarSchema,
   randomAvatar,
   type Avatar,
@@ -111,12 +114,36 @@ const AvatarEditor = ({
           </p>
           <Button
             disabled={remaining === 0 || busy}
-            onClick={() => setSelected(randomAvatar())}
+            onClick={() =>
+              setSelected(randomAvatar(selected.style ?? "building-toy"))
+            }
           >
             {t("avatar:randomize")}
           </Button>
         </div>
       </div>
+      <label className="mb-4 flex flex-col gap-1 font-semibold">
+        {t("avatar:style")}
+        <select
+          className="min-h-11 rounded-lg border border-accent bg-background px-3 py-2"
+          disabled={remaining === 0 || busy}
+          aria-label={t("avatar:style")}
+          value={selected.style ?? "building-toy"}
+          onChange={(event) =>
+            setSelected((a) =>
+              event.target.value === "realistic"
+                ? toRealisticAvatar(a)
+                : { ...a, style: "building-toy" },
+            )
+          }
+        >
+          <option value="realistic">{t("avatar:styles.realistic")}</option>
+          <option value="building-toy">{t("avatar:styles.buildingToy")}</option>
+        </select>
+      </label>
+      {selected.style === "realistic" && (
+        <p className="mb-3 text-sm">{t("avatar:realisticCatalog")}</p>
+      )}
       <div
         className="flex flex-wrap gap-2"
         role="group"
@@ -127,8 +154,14 @@ const AvatarEditor = ({
             key={key}
             type="button"
             aria-pressed={category === key}
+            disabled={
+              selected.style === "realistic" &&
+              groups[key as keyof typeof groups].every(
+                (field) => REALISTIC_AVATAR_OPTIONS[field].length <= 1,
+              )
+            }
             onClick={() => setCategory(key as keyof typeof groups)}
-            className={`rounded-lg border px-3 py-2 text-sm font-semibold ${category === key ? "bg-primary text-white" : "bg-muted text-foreground"}`}
+            className={`rounded-lg border px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40 ${category === key ? "bg-primary text-white" : "bg-muted text-foreground"}`}
           >
             {t(`avatar:categories.${key}`)}
           </button>
@@ -138,25 +171,49 @@ const AvatarEditor = ({
         disabled={remaining === 0 || busy}
         className="my-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
       >
-        {groups[category].map((key) => (
-          <label key={key} className="flex flex-col gap-1 font-semibold">
-            {t(`avatar:fields.${key}`)}
-            <select
-              aria-label={t(`avatar:fields.${key}`)}
-              className="min-h-11 w-full rounded-lg border border-accent bg-background px-3 py-2"
-              value={selected[key]}
-              onChange={(e) =>
-                setSelected((a) => ({ ...a, [key]: e.target.value }))
-              }
-            >
-              {AVATAR_OPTIONS[key].map((value) => (
-                <option key={value} value={value}>
-                  {t(`avatar:options.${key}.${value}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
+        {groups[category]
+          .filter(
+            (key) =>
+              selected.style !== "realistic" ||
+              REALISTIC_AVATAR_OPTIONS[key].length > 1,
+          )
+          .map((key) => (
+            <label key={key} className="flex flex-col gap-1 font-semibold">
+              {t(`avatar:fields.${key}`)}
+              <select
+                aria-label={t(`avatar:fields.${key}`)}
+                className="min-h-11 w-full rounded-lg border border-accent bg-background px-3 py-2"
+                value={selected[key]}
+                onChange={(e) =>
+                  setSelected((a) => {
+                    const updated = { ...a, [key]: e.target.value }
+
+                    if (a.style !== "realistic") {
+                      return updated
+                    }
+
+                    if (
+                      key === "hair" &&
+                      !realisticHairSupportsHat(updated.hair, a.hat)
+                    ) {
+                      return { ...updated, hat: "none" }
+                    }
+
+                    return toRealisticAvatar(updated)
+                  })
+                }
+              >
+                {(selected.style === "realistic"
+                  ? REALISTIC_AVATAR_OPTIONS[key]
+                  : AVATAR_OPTIONS[key]
+                ).map((value) => (
+                  <option key={value} value={value}>
+                    {t(`avatar:options.${key}.${value}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
       </fieldset>
       {remaining === 0 && (
         <p role="status" className="mb-3 font-semibold">

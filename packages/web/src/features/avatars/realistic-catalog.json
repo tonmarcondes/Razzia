@@ -1,0 +1,532 @@
+{
+  "base": "/avatars/realistic-v1/d2d180d85c8983b0.webp",
+  "hands": "/avatars/realistic-v1/dba0da526900731b.webp",
+  "ears": "/avatars/realistic-v1/9fca8fe42fcdd0d0.webp",
+  "glasses": "/avatars/realistic-v1/cc0b5f3eada758a3.webp",
+  "glassesShadow": "/avatars/realistic-v1/2fc7add6b71a7190.webp",
+  "hair": {
+    "bald": [],
+    "balding": [
+      {
+        "src": "/avatars/realistic-v1/286ffa114590d8cf.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/9a52b84dd95b31e7.webp",
+        "order": 25
+      }
+    ],
+    "short": [
+      {
+        "src": "/avatars/realistic-v1/b6d25f5330a94113.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/674c4ec661475dc4.webp",
+        "order": 25
+      }
+    ],
+    "spiky": [
+      {
+        "src": "/avatars/realistic-v1/73c883c48063d9d1.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/9bf8f716a7f4c2ef.webp",
+        "order": 25
+      }
+    ],
+    "curly": [
+      {
+        "src": "/avatars/realistic-v1/ee9e86fb1b4ed780.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/67796c932669ef42.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/50db966d2d97fa22.webp",
+        "order": 25
+      }
+    ],
+    "afro": [
+      {
+        "src": "/avatars/realistic-v1/64e9b03e29325684.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/0814e9d8ca7d6c5f.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/9b5156d254d374e2.webp",
+        "order": 25
+      }
+    ],
+    "sideFringe": [
+      {
+        "src": "/avatars/realistic-v1/3ceb7fa633d339aa.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/0f2017d4909c6d40.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/4f233a6708846c91.webp",
+        "order": 25
+      }
+    ],
+    "bun": [
+      {
+        "src": "/avatars/realistic-v1/8b6fd3945cba0b59.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/459a620146aa6985.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/b0881e22dadffc29.webp",
+        "order": 25
+      }
+    ],
+    "braids": [
+      {
+        "src": "/avatars/realistic-v1/8435491aea965fe9.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/d880ee2605cafe94.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/0114672f9ef782d9.webp",
+        "order": 25
+      }
+    ],
+    "mohawk": [
+      {
+        "src": "/avatars/realistic-v1/06d13d6be65a6360.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/a081f731a6d72ef3.webp",
+        "order": 25
+      }
+    ],
+    "bob": [
+      {
+        "src": "/avatars/realistic-v1/fc84999461b16346.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/0e608929ce2ff269.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/55cb7a296210ef0a.webp",
+        "order": 25
+      }
+    ],
+    "long": [
+      {
+        "src": "/avatars/realistic-v1/8a8b4dda2db88572.webp",
+        "order": -5
+      },
+      {
+        "src": "/avatars/realistic-v1/6965efcf1e8b9eee.webp",
+        "order": 24
+      },
+      {
+        "src": "/avatars/realistic-v1/83a6854489cf91f6.webp",
+        "order": 25
+      }
+    ]
+  },
+  "clothes": {
+    "hoodie": {
+      "src": "/avatars/realistic-v1/f9d474e36b51850d.webp",
+      "y": 0
+    },
+    "uniformNavy": {
+      "src": "/avatars/realistic-v1/19b572250fb19dab.webp",
+      "y": -22
+    },
+    "uniformGrey": {
+      "src": "/avatars/realistic-v1/3dda43723996ef41.webp",
+      "y": 0
+    },
+    "vest": {
+      "src": "/avatars/realistic-v1/641a412fddb7134e.webp",
+      "y": 0
+    },
+    "plaid": {
+      "src": "/avatars/realistic-v1/8ea17a29240f3aed.webp",
+      "y": 0
+    }
+  },
+  "hats": {
+    "none": [],
+    "cap": [
+      {
+        "src": "/avatars/realistic-v1/585269b3704799fb.webp",
+        "order": 40
+      }
+    ],
+    "beanie": [
+      {
+        "src": "/avatars/realistic-v1/7fcf038b55eadff2.webp",
+        "order": 40
+      }
+    ],
+    "hardHat": [
+      {
+        "src": "/avatars/realistic-v1/40275baa840fba09.webp",
+        "order": 40
+      }
+    ],
+    "crown": [
+      {
+        "src": "/avatars/realistic-v1/950436bc4205b9fd.webp",
+        "order": 40
+      }
+    ],
+    "pilot": [
+      {
+        "src": "/avatars/realistic-v1/390c7fd09b283601.webp",
+        "order": 40
+      }
+    ],
+    "chef": [
+      {
+        "src": "/avatars/realistic-v1/f77f7093d965062b.webp",
+        "order": 40
+      }
+    ],
+    "balaclava": [
+      {
+        "src": "/avatars/realistic-v1/b048da765b6bbb74.webp",
+        "order": 8
+      },
+      {
+        "src": "/avatars/realistic-v1/e2ae23a861aa6a76.webp",
+        "order": 40
+      }
+    ],
+    "nurse": [
+      {
+        "src": "/avatars/realistic-v1/2b1fd2aaa0467d79.webp",
+        "order": 40
+      }
+    ],
+    "straw": [
+      {
+        "src": "/avatars/realistic-v1/542089db8b9e6a00.webp",
+        "order": 40
+      }
+    ],
+    "panamaWhite": [
+      {
+        "src": "/avatars/realistic-v1/fc0c99da304f4942.webp",
+        "order": 40
+      }
+    ],
+    "panamaBlack": [
+      {
+        "src": "/avatars/realistic-v1/a1a9d0e4d4ca43d6.webp",
+        "order": 40
+      }
+    ],
+    "santa": [
+      {
+        "src": "/avatars/realistic-v1/fcdfb4f3bacda42e.webp",
+        "order": 40
+      }
+    ]
+  },
+  "accessories": {
+    "glasses": {
+      "none": [],
+      "round": [
+        {
+          "src": "/avatars/realistic-v1/2fc7add6b71a7190.webp",
+          "order": 19
+        },
+        {
+          "src": "/avatars/realistic-v1/cc0b5f3eada758a3.webp",
+          "order": 31
+        }
+      ],
+      "square": [
+        {
+          "src": "/avatars/realistic-v1/286838792e71203e.webp",
+          "order": 31
+        }
+      ],
+      "safety": [
+        {
+          "src": "/avatars/realistic-v1/b2a76c7293d80908.webp",
+          "order": 31
+        }
+      ],
+      "sun": [
+        {
+          "src": "/avatars/realistic-v1/f86aed2e3912ba0c.webp",
+          "order": 31
+        }
+      ]
+    },
+    "headset": {
+      "none": [],
+      "head": [
+        {
+          "src": "/avatars/realistic-v1/9cb26224c6c95333.webp",
+          "order": 32
+        }
+      ],
+      "neck": [
+        {
+          "src": "/avatars/realistic-v1/170bea2ab069439f.webp",
+          "order": -6
+        },
+        {
+          "src": "/avatars/realistic-v1/8386367e0c388d4c.webp",
+          "order": 12
+        }
+      ]
+    },
+    "neck": {
+      "none": [],
+      "gold": [
+        {
+          "src": "/avatars/realistic-v1/8cb3c76fc9325919.webp",
+          "order": 10
+        }
+      ],
+      "stethoscope": [
+        {
+          "src": "/avatars/realistic-v1/22f47b6af3372341.webp",
+          "order": -1
+        },
+        {
+          "src": "/avatars/realistic-v1/e5c47bcb5d308453.webp",
+          "order": 10
+        },
+        {
+          "src": "/avatars/realistic-v1/7ab56e117c35167c.webp",
+          "order": 11
+        }
+      ]
+    },
+    "earrings": {
+      "none": [],
+      "studs": [
+        {
+          "src": "/avatars/realistic-v1/485bfe18d34c71a9.webp",
+          "order": 24
+        }
+      ],
+      "hoops": [
+        {
+          "src": "/avatars/realistic-v1/ea7e59eeda9cd87f.webp",
+          "order": 24
+        }
+      ]
+    },
+    "badge": {
+      "none": [],
+      "badge": [
+        {
+          "src": "/avatars/realistic-v1/8e6ff487429d823f.webp",
+          "order": 11
+        }
+      ]
+    }
+  },
+  "hand": {
+    "none": [],
+    "wrench": [
+      {
+        "src": "/avatars/realistic-v1/5a166ead163ba543.webp",
+        "order": 29
+      }
+    ],
+    "screwdriver": [
+      {
+        "src": "/avatars/realistic-v1/e4018c933fde61ce.webp",
+        "order": 29
+      }
+    ],
+    "pliers": [
+      {
+        "src": "/avatars/realistic-v1/058c857fbdcc7d07.webp",
+        "order": 29
+      }
+    ],
+    "flashlight": [
+      {
+        "src": "/avatars/realistic-v1/28f753ead73c7b67.webp",
+        "order": 29
+      }
+    ],
+    "multimeter": [
+      {
+        "src": "/avatars/realistic-v1/37e1653a7f223a9b.webp",
+        "order": 29
+      }
+    ],
+    "checklist": [
+      {
+        "src": "/avatars/realistic-v1/17389c46a0b58baf.webp",
+        "order": 29
+      }
+    ],
+    "spanner": [
+      {
+        "src": "/avatars/realistic-v1/5d4b1d08b62c8b82.webp",
+        "order": 29
+      }
+    ],
+    "coffee": [
+      {
+        "src": "/avatars/realistic-v1/cd788924740d1b67.webp",
+        "order": 29
+      }
+    ],
+    "bottle": [
+      {
+        "src": "/avatars/realistic-v1/e1b9397828d638d1.webp",
+        "order": 29
+      }
+    ],
+    "plane": [
+      {
+        "src": "/avatars/realistic-v1/161ffec67d40dca4.webp",
+        "order": 29
+      }
+    ],
+    "controller": [
+      {
+        "src": "/avatars/realistic-v1/a14b7f83317a6779.webp",
+        "order": 29
+      }
+    ],
+    "book": [
+      {
+        "src": "/avatars/realistic-v1/c6d6851f7d5c1b93.webp",
+        "order": 29
+      }
+    ]
+  },
+  "skin": {
+    "light": {
+      "base": "/avatars/realistic-v1/d2d180d85c8983b0.webp",
+      "ears": "/avatars/realistic-v1/9fca8fe42fcdd0d0.webp",
+      "hands": "/avatars/realistic-v1/dba0da526900731b.webp"
+    },
+    "medium": {
+      "base": "/avatars/realistic-v1/592cd51c8f87d462.webp",
+      "ears": "/avatars/realistic-v1/9edd70c618a0d152.webp",
+      "hands": "/avatars/realistic-v1/92ceea7bc34c7b38.webp"
+    },
+    "tan": {
+      "base": "/avatars/realistic-v1/7e692721909d701c.webp",
+      "ears": "/avatars/realistic-v1/28b1a69c0dacee4c.webp",
+      "hands": "/avatars/realistic-v1/ee762a80cb7a0764.webp"
+    },
+    "deep": {
+      "base": "/avatars/realistic-v1/9f90fe7ad27e85e1.webp",
+      "ears": "/avatars/realistic-v1/eaeaca4044cf198a.webp",
+      "hands": "/avatars/realistic-v1/b268f0cad7f18a3b.webp"
+    },
+    "golden": {
+      "base": "/avatars/realistic-v1/d0f9b15c146de2fe.webp",
+      "ears": "/avatars/realistic-v1/41a91642f6d8daa0.webp",
+      "hands": "/avatars/realistic-v1/39c536c7f5f9ecb1.webp"
+    },
+    "zombie": {
+      "base": "/avatars/realistic-v1/84377ecaaff9c397.webp",
+      "ears": "/avatars/realistic-v1/bf91a70f7675c591.webp",
+      "hands": "/avatars/realistic-v1/510ade0bf21e9980.webp"
+    },
+    "sky": {
+      "base": "/avatars/realistic-v1/ad01a3cc330d7b25.webp",
+      "ears": "/avatars/realistic-v1/35ebdc5c02e74fcb.webp",
+      "hands": "/avatars/realistic-v1/0e6c9c24baeaf320.webp"
+    },
+    "purple": {
+      "base": "/avatars/realistic-v1/7c09a428a41a29c0.webp",
+      "ears": "/avatars/realistic-v1/282bc7a4ba728e15.webp",
+      "hands": "/avatars/realistic-v1/209283d919f38341.webp"
+    },
+    "robot": {
+      "base": "/avatars/realistic-v1/45abf3df5804bdd6.webp",
+      "ears": "/avatars/realistic-v1/ea5d88d6db431bee.webp",
+      "hands": "/avatars/realistic-v1/031a176cef69f3e4.webp"
+    }
+  },
+  "details": {
+    "detail": {
+      "none": [],
+      "acne": [
+        {
+          "src": "/avatars/realistic-v1/dec1346fd3f74b4c.webp",
+          "order": 18
+        }
+      ],
+      "freckles": [
+        {
+          "src": "/avatars/realistic-v1/fa768eea99617154.webp",
+          "order": 18
+        }
+      ],
+      "darkCircles": [
+        {
+          "src": "/avatars/realistic-v1/f8a0a61961d6c97b.webp",
+          "order": 18
+        }
+      ],
+      "noseBandage": [
+        {
+          "src": "/avatars/realistic-v1/9056b52b4a07e6bd.webp",
+          "order": 22
+        }
+      ],
+      "cheekBandage": [
+        {
+          "src": "/avatars/realistic-v1/676e1d8f2617b022.webp",
+          "order": 22
+        }
+      ],
+      "blush": [
+        {
+          "src": "/avatars/realistic-v1/9ef93d67135979ea.webp",
+          "order": 18
+        }
+      ]
+    },
+    "mouth": {
+      "smile": [],
+      "pacifier": [
+        {
+          "src": "/avatars/realistic-v1/7f2627634e9472d1.webp",
+          "order": 26
+        }
+      ],
+      "zipper": [
+        {
+          "src": "/avatars/realistic-v1/432d3b3bb738603e.webp",
+          "order": 26
+        }
+      ],
+      "gum": [
+        {
+          "src": "/avatars/realistic-v1/34055996cb587a0e.webp",
+          "order": 26
+        }
+      ]
+    }
+  }
+}

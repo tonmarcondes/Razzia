@@ -208,5 +208,11 @@
       "normal": "Padrão",
       "large": "Nariz grande"
     }
-  }
+  },
+  "style": "Estilo do avatar",
+  "styles": {
+    "realistic": "Realista",
+    "buildingToy": "Clássico — catálogo completo"
+  },
+  "realisticCatalog": "O estilo realista oferece as peças já validadas. Outras expressões, tons e acessórios continuam disponíveis no estilo clássico."
 }
