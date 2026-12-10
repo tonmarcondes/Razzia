@@ -791,3 +791,42 @@ describe("disposing an interrupted game", () => {
     expect(getResultsMeta()).toHaveLength(0)
   })
 })
+
+describe("read-only observation", () => {
+  it("follows host phases and answer totals without changing host, participants or emissions", async () => {
+    const question = createQuestion()
+    const { game, start, sockets, emitted, manager } = setup(
+      createQuizz([question, createQuestion()]),
+    )
+    expect(game.observe()).toMatchObject({
+      phase: STATUS.SHOW_ROOM,
+      playerCount: 2,
+      questionNumber: 0,
+    })
+    await start()
+    expect(game.observe()).toMatchObject({
+      phase: STATUS.SELECT_ANSWER,
+      question: question.question,
+      answers: question.answers,
+      questionNumber: 1,
+      answered: 0,
+    })
+    game.selectAnswer(sockets[0], [0])
+    expect(game.observe().answered).toBe(1)
+    game.selectAnswer(sockets[1], [1])
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(game.observe()).toMatchObject({
+      phase: STATUS.SHOW_RESPONSES,
+      responses: { 0: 1, 1: 1 },
+    })
+    game.advance()
+    expect(game.observe().phase).toBe(STATUS.SHOW_LEADERBOARD)
+    const count = emitted.length
+    expect(game.observe().leaderboard).toHaveLength(2)
+    expect(emitted).toHaveLength(count)
+    expect(game.manager.id).toBe(manager.id)
+    expect(game.players).toHaveLength(2)
+    expect(JSON.stringify(game.observe())).not.toContain("clientId")
+    game.dispose()
+  })
+})

@@ -604,6 +604,72 @@ describe("teacher resource isolation", () => {
     Registry.getInstance().removeGame(gameId)
   })
 
+  it("restricts live observation to administrators without joining, controlling or broadcasting", async () => {
+    const saved = localResources.saveQuiz(
+      await verifyToken(teacherA),
+      createQuizz([createQuestion()]),
+    )
+    const created = await request("games", {
+      method: "POST",
+      token: teacherA,
+      body: { quizzId: saved.id },
+    })
+    const { gameId } = (await created.json()) as { gameId: string }
+    const game = Registry.getInstance().getGameById(gameId)
+
+    if (!game) {
+      throw new Error("Missing synthetic game")
+    }
+
+    const beforeManager = { ...game.manager },
+      beforeEvents = fake.emitted.length
+    expect((await request("monitor/games", { token: teacherA })).status).toBe(
+      403,
+    )
+    expect(
+      (await request(`monitor/games/${gameId}`, { token: teacherB })).status,
+    ).toBe(403)
+    expect(
+      (
+        await request("monitor/games", {
+          token: (await mintToken("anonymous", "player")).token,
+        })
+      ).status,
+    ).toBe(401)
+    const list = await request("monitor/games")
+    expect(list.headers.get("Cache-Control")).toContain("no-store")
+    expect(((await list.json()) as { games: unknown[] }).games).toContainEqual(
+      expect.objectContaining({
+        id: gameId,
+        teacher: "teacher-a",
+        playerCount: 0,
+      }),
+    )
+    const detail = await request(`monitor/games/${gameId}`)
+    expect(detail.status).toBe(200)
+    expect(await detail.json()).toMatchObject({
+      phase: "SHOW_ROOM",
+      playerCount: 0,
+      leaderboard: [],
+    })
+    expect((await request(`monitor/games/${gameId}`)).status).toBe(200)
+    expect(fake.emitted.length).toBe(beforeEvents)
+    expect(game.manager).toEqual(beforeManager)
+    expect(game.players).toHaveLength(0)
+    expect(
+      getAccounts()
+        .db.prepare(
+          "SELECT COUNT(*) AS count FROM audit_events WHERE action='game.observe' AND resource_id=?",
+        )
+        .get(gameId)?.count,
+    ).toBe(1)
+    expect(
+      (await request(`monitor/games/${gameId}`, { method: "POST" })).status,
+    ).toBe(404)
+    Registry.getInstance().removeGame(gameId)
+    expect((await request(`monitor/games/${gameId}`)).status).toBe(404)
+  })
+
   it("retries PIN collisions and stops after a bounded number of failures", () => {
     const generate = vi
       .fn()

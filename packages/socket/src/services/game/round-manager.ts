@@ -120,6 +120,13 @@ export class RoundManager {
     return this.started
   }
 
+  get progress() {
+    return {
+      questionNumber: this.currentQuestion + 1,
+      answered: this.playersAnswers.length,
+    }
+  }
+
   private get question(): Question {
     return this.opts.quizz.questions[this.currentQuestion]
   }

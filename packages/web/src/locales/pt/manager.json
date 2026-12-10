@@ -49,7 +49,8 @@
     "quizz": "Quizzes",
     "results": "Resultados",
     "appearance": "Aparência",
-    "accounts": "Conta e usuários"
+    "accounts": "Conta e usuários",
+    "live": "Partidas ao vivo"
   },
   "appearance": {
     "identity": "Identidade",
@@ -185,5 +186,34 @@
     "games": "Partidas iniciadas: {{count}}",
     "hint": "Contabiliza partidas realmente iniciadas e resultados históricos vinculados. Não conta apenas a abertura da sala. Os dados ficam disponíveis para administradores ou em quizzes públicos para professores logados.",
     "unavailable": "As informações não estão disponíveis ou você não tem acesso."
+  },
+  "live": {
+    "title": "Partidas ao vivo",
+    "description": "Observação administrativa, somente leitura. Não adiciona jogadores nem altera a partida. Atualização aproximada: 1 segundo.",
+    "unavailable": "Não foi possível consultar as partidas. Verifique seu acesso de administrador.",
+    "empty": "Nenhuma partida em andamento.",
+    "teacher": "Professor",
+    "unknown": "Não identificado",
+    "participants": "Participantes: {{count}}",
+    "progress": "Questão {{current}} de {{total}}",
+    "hostDisconnected": "Professor desconectado",
+    "observe": "Observar",
+    "observation": "Observação da partida",
+    "ended": "A partida terminou ou seu acesso não está mais disponível.",
+    "responses": "Respostas: {{count}} de {{total}}",
+    "ranking": "Classificação",
+    "phases": {
+      "SHOW_ROOM": "Aguardando jogadores",
+      "SHOW_START": "Iniciando",
+      "SHOW_PREPARED": "Preparando questão",
+      "SHOW_QUESTION": "Leitura do enunciado",
+      "SELECT_ANSWER": "Respondendo",
+      "SHOW_RESULT": "Resultado",
+      "SHOW_RESPONSES": "Distribuição de respostas",
+      "SHOW_LEADERBOARD": "Classificação parcial",
+      "FINISHED": "Pódio final",
+      "SUMMARY": "Resumo",
+      "WAIT": "Aguardando"
+    }
   }
 }

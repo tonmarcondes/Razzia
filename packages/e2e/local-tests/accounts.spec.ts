@@ -375,6 +375,33 @@ test("administers teachers, isolates two simultaneous classes and revokes a live
     await expect(
       hostB.getByText("Participant B", { exact: true }),
     ).toBeVisible()
+    await admin
+      .getByRole("button", { name: tr("manager:tabs.live"), exact: true })
+      .click()
+    const live = admin.getByRole("region", {
+      name: tr("manager:live.title"),
+      exact: true,
+    })
+    await expect(live.getByText("Professor A", { exact: false })).toBeVisible()
+    await expect(live.getByText("Professor B", { exact: false })).toBeVisible()
+    await live
+      .getByRole("article")
+      .filter({ hasText: "Class A" })
+      .getByRole("button", { name: tr("manager:live.observe"), exact: true })
+      .click()
+    const observation = admin.getByRole("region", {
+      name: tr("manager:live.observation"),
+      exact: true,
+    })
+    await expect(
+      observation.getByText("Participant A", { exact: true }),
+    ).toBeVisible()
+    await expect(
+      hostA.getByText("Participant A", { exact: true }),
+    ).toBeVisible()
+    expect((await api(hostA, "monitor/games")).status).toBe(403)
+    expect((await api(hostA, `monitor/games/${gameA}`)).status).toBe(403)
+    await admin.screenshot({ path: "test-results/admin-live-observation.png" })
     await hostA
       .getByRole("button", { name: tr("game:startGame"), exact: true })
       .click()
@@ -383,6 +410,12 @@ test("administers teachers, isolates two simultaneous classes and revokes a live
       .click()
     await expect(playerA.getByText("Class A", { exact: true })).toBeVisible()
     await expect(playerB.getByText("Class B", { exact: true })).toBeVisible()
+    await expect(
+      observation.getByText("Class A", { exact: true }),
+    ).toBeVisible()
+    await expect(
+      observation.getByRole("listitem").filter({ hasText: "A: Correct" }),
+    ).toBeVisible()
     await answer(playerA, "Correct")
     await answer(playerB, "Wrong")
     await hostA
