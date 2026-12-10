@@ -324,6 +324,36 @@ export const readKahoot = async (
       ? [text[1], ...text.slice(2, 6), "30", text[6]]
       : text
 
+    const cooldownColumn = Array.from(
+      { length: sheet.columnCount },
+      (_, i) => i + 1,
+    ).find((index) =>
+      /^(cooldown|reading time|tempo de leitura)(\s*\(.*\))?$/iu.test(
+        sheet.getCell(header, index).text.trim(),
+      ),
+    )
+    const cooldownCell = cooldownColumn
+      ? sheet.getCell(r, cooldownColumn)
+      : undefined
+    const cooldown =
+      !cooldownCell || cooldownCell.text.trim() === ""
+        ? 5
+        : Number(cooldownCell.text)
+
+    if (
+      cooldownCell &&
+      typeof cooldownCell.value === "object" &&
+      cooldownCell.value !== null
+    ) {
+      errors.push(issue(r, "cell"))
+
+      continue
+    }
+
+    if (!Number.isInteger(cooldown) || cooldown < 3) {
+      errors.push(issue(r, "cooldown"))
+    }
+
     const answers = values.slice(1, 5)
 
     while (answers.at(-1) === "") {
@@ -349,7 +379,7 @@ export const readKahoot = async (
       ...(adapted ? { category: text[0], note: text[7] } : {}),
       answers,
       solutions,
-      cooldown: 5,
+      cooldown,
       time: Number(values[5]),
       ...(solutions.length > 1
         ? { options: { scoringMode: "strict" as const } }

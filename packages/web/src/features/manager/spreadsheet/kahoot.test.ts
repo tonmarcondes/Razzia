@@ -353,3 +353,43 @@ describe("spreadsheet correction map", () => {
     expect(result.quizz.questions[0].answers[2]).toHaveLength(80)
   })
 })
+
+describe("optional spreadsheet reading time", () => {
+  it("imports cooldown without an upper limit and keeps the default for blank cells", async () => {
+    const { workbook, sheet } = unnumberedWorkbook()
+    sheet.getCell("H1").value = "cooldown"
+    sheet.getCell("H2").value = 3600
+    const result = await readKahoot(
+      await workbook.xlsx.writeBuffer(),
+      "Reading",
+    )
+    expect(result.errors).toEqual([])
+    expect(result.quizz.questions.map((q) => q.cooldown)).toEqual([3600, 5])
+  })
+  it.each([2, -1, 4.5, "invalid"])(
+    "blocks invalid cooldown %s instead of silently replacing it",
+    async (value) => {
+      const { workbook, sheet } = unnumberedWorkbook()
+      sheet.getCell("H1").value = "Tempo de leitura (segundos)"
+      sheet.getCell("H2").value = value
+      expect(
+        (await readKahoot(await workbook.xlsx.writeBuffer(), "Reading")).errors,
+      ).toContainEqual({ row: 2, key: "cooldown" })
+    },
+  )
+  it("accepts three seconds in the numbered template and rejects a formula", async () => {
+    const workbook = new ExcelJS.Workbook()
+    await workbook.xlsx.load(await writeKahoot(quiz()))
+    const [sheet] = workbook.worksheets
+    sheet.getCell("I8").value = "Reading time"
+    sheet.getCell("I9").value = 3
+    expect(
+      (await readKahoot(await workbook.xlsx.writeBuffer(), "Reading")).quizz
+        .questions[0].cooldown,
+    ).toBe(3)
+    sheet.getCell("I9").value = { formula: "3+2" }
+    expect(
+      (await readKahoot(await workbook.xlsx.writeBuffer(), "Reading")).errors,
+    ).toContainEqual({ row: 9, key: "cell" })
+  })
+})
