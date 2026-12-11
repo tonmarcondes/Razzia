@@ -17,6 +17,12 @@ const urls = (value: unknown): string[] => {
 }
 
 test("ships every realistic selection as a local immutable WebP asset", () => {
+  expect(Object.keys(catalog.blackEyes).sort()).toEqual(
+    [...REALISTIC_AVATAR_OPTIONS.eyes].sort(),
+  )
+  for (const layers of Object.values(catalog.blackEyes)) {
+    expect(layers).toHaveLength(1)
+  }
   for (const [field, variants] of Object.entries(catalog.face)) {
     const options = REALISTIC_AVATAR_OPTIONS[field as keyof typeof catalog.face]
     expect(Object.keys(variants).sort()).toEqual([...options].sort())

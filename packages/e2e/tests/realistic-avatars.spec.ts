@@ -1,9 +1,42 @@
+import type { Page } from "@playwright/test"
 import type { Avatar } from "@razzia/common/avatar"
 import { seedQuizz } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
 import { createGame, startGame, next } from "@razzia/e2e/utils/manager"
 import { answer } from "@razzia/e2e/utils/player"
+
+const checkLargeWaitingAvatar = async (page: Page) => {
+  await [
+    { width: 320, height: 568 },
+    { width: 390, height: 720 },
+    { width: 720, height: 390 },
+  ].reduce(async (previous, viewport) => {
+    await previous
+    await page.setViewportSize(viewport)
+    const avatar = page.getByRole("img", { name: "Avatar", exact: true })
+    await expect(avatar).toBeInViewport()
+    const box = await avatar.boundingBox()
+    expect(box?.width).toBeGreaterThanOrEqual(
+      Math.min(viewport.width * 0.8, viewport.height * 0.5, 440),
+    )
+    expect(box?.y).toBeGreaterThanOrEqual(0)
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(
+      viewport.height,
+    )
+    await expect(page.getByText(t("game:waitingForPlayers"))).toBeInViewport()
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true)
+    await page.screenshot({
+      path: `test-results/large-waiting-avatar-${viewport.width}.png`,
+      fullPage: true,
+    })
+  }, Promise.resolve())
+  await page.setViewportSize({ width: 390, height: 720 })
+}
 
 const decodeAvatarImages = async () => {
   await Promise.all(
@@ -316,6 +349,8 @@ test("customizes realistic avatars for six mobile students and retains their sel
       )
 
       if (i === 0 || i === 4) {
+        const preview = await editor.getByRole("img").boundingBox()
+        expect(preview?.width).toBeGreaterThanOrEqual(250)
         await player.evaluate(decodeAvatarImages)
         await editor.screenshot({
           path: `test-results/realistic-mobile-${i}.png`,
@@ -342,6 +377,10 @@ test("customizes realistic avatars for six mobile students and retains their sel
         .getByRole("button", { name: t("avatar:confirm"), exact: true })
         .click()
       await expect(player.getByText(t("game:waitingForPlayers"))).toBeVisible()
+
+      if (i === 0) {
+        await checkLargeWaitingAvatar(player)
+      }
     }),
   )
   const avatars = manager.getByRole("img", { name: "Avatar", exact: true })

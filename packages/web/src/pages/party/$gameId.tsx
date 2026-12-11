@@ -4,8 +4,8 @@ import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { EVENTS } from "@razzia/common/constants"
 import { STATUS } from "@razzia/common/types/game/status"
-import AvatarView from "@razzia/web/features/avatars/AvatarView"
 import GameWrapper from "@razzia/web/features/game/components/GameWrapper"
+import Wait from "@razzia/web/features/game/components/states/Wait"
 import {
   socketClient,
   useEvent,
@@ -126,10 +126,11 @@ const PlayerGamePage = () => {
 
   return (
     <GameWrapper statusName={status.name}>
-      {status.name === STATUS.WAIT && ownAvatar && (
-        <AvatarView avatar={ownAvatar} className="mx-auto h-28 w-24" />
+      {status.name === STATUS.WAIT ? (
+        <Wait data={status.data} avatar={ownAvatar} />
+      ) : (
+        CurrentComponent && <CurrentComponent data={status.data as never} />
       )}
-      {CurrentComponent && <CurrentComponent data={status.data as never} />}
     </GameWrapper>
   )
 }
