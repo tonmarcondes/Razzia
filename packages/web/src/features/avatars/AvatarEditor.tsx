@@ -102,13 +102,13 @@ const AvatarEditor = ({
       className="z-10 mx-auto w-full max-w-2xl rounded-2xl bg-background p-4 shadow-xl"
     >
       <h1 className="text-center text-2xl font-bold">{t("avatar:title")}</h1>
-      <div className="sticky top-0 z-10 flex items-center justify-center gap-5 bg-background py-3">
+      <div className="z-10 flex flex-col items-center justify-center gap-3 bg-background py-3 sm:sticky sm:top-0 sm:flex-row sm:gap-5">
         <AvatarView
           avatar={selected}
           label={t("avatar:preview")}
-          className="h-44 w-36 shrink-0"
+          className="size-[min(76vw,38dvh,22rem)] shrink-0"
         />
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:flex-col">
           <p role="timer" className="font-semibold tabular-nums">
             {t("avatar:remaining", { count: remaining })}
           </p>

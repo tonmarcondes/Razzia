@@ -63,6 +63,7 @@ const RealisticAvatar = ({
       order: layer.order === 22 ? 24 : layer.order,
     })),
     ...catalog.face.eyes[avatar.eyes][avatar.skin],
+    ...catalog.blackEyes[avatar.eyes],
     ...catalog.face.brows[avatar.brows][avatar.skin],
     ...catalog.face.nose[avatar.nose][avatar.skin],
     ...catalog.face.ears[avatar.ears][avatar.skin],

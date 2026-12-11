@@ -3079,5 +3079,43 @@
         "order": 22
       }
     ]
+  },
+  "blackEyes": {
+    "normal": [
+      {
+        "src": "/avatars/realistic-v1/5c002860035400dc.webp",
+        "order": 20.5
+      }
+    ],
+    "sleepy": [
+      {
+        "src": "/avatars/realistic-v1/ed266a70974670be.webp",
+        "order": 20.5
+      }
+    ],
+    "surprised": [
+      {
+        "src": "/avatars/realistic-v1/5bba0ef830550a9b.webp",
+        "order": 20.5
+      }
+    ],
+    "wink": [
+      {
+        "src": "/avatars/realistic-v1/fb87862ffeb950d1.webp",
+        "order": 20.5
+      }
+    ],
+    "confused": [
+      {
+        "src": "/avatars/realistic-v1/0f3f17634893a159.webp",
+        "order": 20.5
+      }
+    ],
+    "hearts": [
+      {
+        "src": "/avatars/realistic-v1/c5f10f99c8e1de73.webp",
+        "order": 20.5
+      }
+    ]
   }
 }
